@@ -9,11 +9,11 @@
       display: none;
     }
   </style>
-  <script src="../js/auth.js"></script>
+  <script src="./js/auth.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="./css/base/style.css" />
 </head>
 <body>
   <header class="main-header">
@@ -50,37 +50,37 @@
           </a>
         </li>
         <li>
-          <a href="./members.html">
+          <a href="./pages/members.html">
             <i data-lucide="users" class="icon-inline"></i>
             <span>Gestión de Miembros</span>
           </a>
         </li>
         <li>
-          <a href="./register-member.html">
+          <a href="./pages/register-member.html">
             <i data-lucide="user-plus" class="icon-inline"></i>
             <span>Registro Rápido</span>
           </a>
         </li>
         <li>
-          <a href="./memberships.html">
+          <a href="./pages/memberships.html">
             <i data-lucide="credit-card" class="icon-inline"></i>
             <span>Gestión de Membresías</span>
           </a>
         </li>
         <li>
-          <a href="./trainers.html">
+          <a href="./pages/trainers.html">
             <i data-lucide="dumbbell" class="icon-inline"></i>
             <span>Entrenadores</span>
           </a>
         </li>
         <li>
-          <a href="./classAndActivity.html">
+          <a href="./pages/classAndActivity.html">
             <i data-lucide="calendar" class="icon-inline"></i>
             <span>Clases y Actividades</span>
           </a>
         </li>
         <li>
-          <a href="./reports.html">
+          <a href="./pages/reports.html">
             <i data-lucide="trending-up" class="icon-inline"></i>
             <span>Reportes</span>
           </a>
@@ -102,7 +102,7 @@
             <h3>Miembros</h3>
           </div>
           <p>Registrar, modificar o eliminar miembros activos.</p>
-          <a href="./members.html" class="btn">Ir a Miembros</a>
+          <a href="./pages/members.html" class="btn">Ir a Miembros</a>
         </article>
 
         <article class="card">
@@ -111,7 +111,7 @@
             <h3>Membresías</h3>
           </div>
           <p>Gestionar tipos de membresías, costos y descuentos.</p>
-          <a href="./memberships.html" class="btn">Ir a Membresías</a>
+          <a href="./pages/memberships.html" class="btn">Ir a Membresías</a>
         </article>
 
         <article class="card">
@@ -120,7 +120,7 @@
             <h3>Entrenadores</h3>
           </div>
           <p>Registrar, modificar o eliminar entrenadores.</p>
-          <a href="./trainers.html" class="btn">Ir a Entrenadores</a>
+          <a href="./pages/trainers.html" class="btn">Ir a Entrenadores</a>
         </article>
 
         <article class="card">
@@ -129,7 +129,7 @@
             <h3>Clases y Actividades</h3>
           </div>
           <p>Registrar, modificar o eliminar clases o actividad.</p>
-          <a href="./classAndActivity.html" class="btn">Ir a Clases y Actividades</a>
+          <a href="./pages/classAndActivity.html" class="btn">Ir a Clases y Actividades</a>
         </article>
 
         <article class="card">
@@ -138,7 +138,7 @@
             <h3>Reportes</h3>
           </div>
           <p>Ver reportes de ingresos y de asistencia.</p>
-          <a href="./reports.html" class="btn">Ir a Reportes</a>
+          <a href="./pages/reports.html" class="btn">Ir a Reportes</a>
         </article>
       </div>
     </section>
@@ -158,7 +158,7 @@
         showCloseSession('Sesión cerrada correctamente');
       }
       setTimeout(() => {
-        window.location.href = 'login.html';
+        window.location.href = './pages/login.html';
       }, 2000);
     });
   </script>

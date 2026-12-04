@@ -273,10 +273,10 @@
 
       if (username === 'admin' && password === 'cuerposano') {
         localStorage.setItem('userRole', 'Administrador');
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
       } else if (username === 'empleado' && password === 'cuerposano') {
         localStorage.setItem('userRole', 'Empleado');
-        window.location.href = 'index.html';
+        window.location.href = '../index.html';
       } else {
         errorMsg.textContent = 'Usuario o contraseña incorrectos.';
       }
@@ -294,7 +294,7 @@
 
     const currentRole = localStorage.getItem('userRole');
     if (currentRole) {
-      window.location.href = 'index.html';
+      window.location.href = '../index.html';
     }
 
     // Toggle contraseña
