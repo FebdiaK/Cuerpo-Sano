@@ -1,6 +1,12 @@
 // trainerList.js
 import { TrainerAPI } from "../../api/trainers.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadTrainers();
     setupModals();
@@ -18,10 +24,17 @@ const closeClassesModalBtn = document.querySelector(".closeClassesModal");
 // ---------- Cargar entrenadores ----------
 async function loadTrainers() {
     const tableBody = document.querySelector("#trainersTable tbody");
+    const messageBox = document.getElementById("trainersMessage");
     tableBody.innerHTML = "";
+    if (messageBox) messageBox.textContent = "";
 
     try {
         const trainers = await TrainerAPI.getAll();
+
+        if (!trainers || trainers.length === 0) {
+            if (messageBox) messageBox.textContent = "No hay entrenadores registrados.";
+            return;
+        }
 
         trainers.forEach(trainer => {
             const row = document.createElement("tr");
@@ -34,41 +47,52 @@ async function loadTrainers() {
                 <td>${trainer.direccion}</td>
                 <td>${formatDate(trainer.fechaNacimiento)}</td>
                 <td>
-                    <button class="btn-view-members" data-id="${trainer.id}">👥 Ver Miembros</button>
-                    <button class="btn-view-classes" data-id="${trainer.id}">🏋️ Ver Clases</button>
-                     <button class="btn-delete-trainer" data-id="${trainer.id}"> Eliminar</button>
+                    <div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+                        <button type="button" class="btn-edit btn-view-members" data-id="${trainer.id}" style="padding:7px 11px;font-size:0.86rem;">
+                            <i data-lucide="users" class="icon-inline"></i>
+                            <span>Ver Miembros</span>
+                        </button>
+                        <button type="button" class="btn-edit btn-view-classes" data-id="${trainer.id}" style="padding:7px 11px;font-size:0.86rem;">
+                            <i data-lucide="dumbbell" class="icon-inline"></i>
+                            <span>Ver Clases</span>
+                        </button>
+                        <button type="button" class="btn-delete-trainer" data-id="${trainer.id}" style="padding:7px 11px;font-size:0.86rem;">
+                            <i data-lucide="trash-2" class="icon-inline"></i>
+                            <span>Eliminar</span>
+                        </button>
+                    </div>
                 </td>
             `;
 
             tableBody.appendChild(row);
         });
 
-        // Asignar eventos a los botones
-        document.querySelectorAll(".btn-view-members").forEach(btn => {
+        refreshIcons(tableBody);
+
+        document.querySelectorAll("#trainersTable .btn-view-members").forEach(btn => {
             btn.addEventListener("click", async (e) => {
-                const trainerId = e.target.dataset.id;
+                const trainerId = e.currentTarget.dataset.id;
                 await showMembersModal(trainerId);
             });
         });
 
-        document.querySelectorAll(".btn-view-classes").forEach(btn => {
+        document.querySelectorAll("#trainersTable .btn-view-classes").forEach(btn => {
             btn.addEventListener("click", async (e) => {
-                const trainerId = e.target.dataset.id;
+                const trainerId = e.currentTarget.dataset.id;
                 await showClassesModal(trainerId);
             });
         });
 
-        // Agregar evento a los botones de eliminar entrenador
-        document.querySelectorAll(".btn-delete-trainer").forEach(btn => {
+        document.querySelectorAll("#trainersTable .btn-delete-trainer").forEach(btn => {
             btn.addEventListener("click", async (e) => {
-                const trainerId = e.target.dataset.id;
+                const trainerId = e.currentTarget.dataset.id;
                 showConfirmDelete(
                     "¿Seguro que deseas eliminar este entrenador? Esta acción no se puede deshacer.",
                     async () => {
                         try {
                             await TrainerAPI.delete(trainerId);
-                            showSuccess("Entrenador eliminado correctamente ✅");
-                            await loadTrainers(); // refresca tabla
+                            showSuccess("Entrenador eliminado correctamente.");
+                            await loadTrainers();
                         } catch (err) {
                             showError("Error al eliminar entrenador: " + err.message);
                         }
@@ -76,10 +100,9 @@ async function loadTrainers() {
                 );
             });
         });
-
     } catch (err) {
         console.error(err);
-        tableBody.innerHTML = `<tr><td colspan="7" style="color:red;">❌ Error al cargar entrenadores: ${err.message}</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="7" style="color:#b91c1c;font-weight:500;">Error al cargar entrenadores: ${err.message}</td></tr>`;
     }
 }
 
@@ -87,8 +110,6 @@ async function loadTrainers() {
 async function showMembersModal(trainerId) {
     try {
         const miembros = await TrainerAPI.getMiembrosAsignados(trainerId);
-
-        // Aseguramos que sea un array
         const miembrosArray = Array.isArray(miembros) ? miembros : [];
 
         if (miembrosArray.length === 0) {
@@ -111,7 +132,7 @@ async function showMembersModal(trainerId) {
                         <tbody>
             `;
 
-            miembros.forEach(m => {
+            miembrosArray.forEach(m => {
                 html += `
                     <tr>
                         <td>${m.id}</td>
@@ -130,12 +151,11 @@ async function showMembersModal(trainerId) {
         }
 
         membersModal.classList.add("active");
-
+        refreshIcons(membersModal);
     } catch (err) {
         console.error(err);
-        membersModalBody.innerHTML = `<p style="color:red;">❌ Error al obtener miembros: ${err.message}</p>`;
+        membersModalBody.innerHTML = `<p style="color:#b91c1c;text-align:center;">Error al obtener miembros: ${err.message}</p>`;
         membersModal.classList.add("active");
-
     }
 }
 
@@ -193,12 +213,11 @@ async function showClassesModal(trainerId) {
         }
 
         classesModal.classList.add("active");
-
+        refreshIcons(classesModal);
     } catch (err) {
         console.error(err);
-        classesModalBody.innerHTML = `<p style="color:red;">❌ Error al obtener clases: ${err.message}</p>`;
+        classesModalBody.innerHTML = `<p style="color:#b91c1c;text-align:center;">Error al obtener clases: ${err.message}</p>`;
         classesModal.classList.add("active");
-
     }
 }
 
@@ -229,4 +248,3 @@ function setupModals() {
         if (e.target === classesModal) classesModal.classList.remove("active");
     });
 }
-

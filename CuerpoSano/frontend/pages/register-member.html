@@ -1,191 +1,264 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Registrar Miembro</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/pages/members.css" />
-    <link rel="stylesheet" href="../css/components/modal.css" />
-    <link rel="stylesheet" href="../css/base/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Registrar Miembro</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/members.css" />
+  <link rel="stylesheet" href="../css/components/modal.css" />
 </head>
 <body>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
 
-    <!-- Header unificado -->
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
-        </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
 
-    <main>
-        <section class="form-section">
-            <h2>Registrar Nuevo Miembro</h2>
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html" class="active" aria-current="page">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
 
-            <form id="memberForm" novalidate>
-                <!-- 🔸 Datos personales -->
-                <fieldset>
-                    <legend>Datos personales</legend>
+    <section class="main-content register-content">
+      <section class="form-section">
+        <h2>Registrar Nuevo Miembro</h2>
 
-                    <div class="form-row">
-                        <label>Nombre:</label>
-                        <input type="text"
-                               name="nombre"
-                               id="nombre"
-                               placeholder="Ej: María Fernández"
-                               required
-                               pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
-                               title="Solo letras y espacios">
-                    </div>
+        <form id="memberForm" novalidate>
+          <fieldset>
+            <legend>Datos personales</legend>
 
-                    <div class="form-row">
-                        <label>DNI:</label>
-                        <input type="text"
-                               name="dni"
-                               id="dni"
-                               placeholder="Ej: 40876932"
-                               required
-                               pattern="[0-9]{7,10}"
-                               title="Solo números">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Dirección:</label>
-                        <input type="text"
-                               name="direccion"
-                               id="direccion"
-                               placeholder="Ej: Calle Belgrano 1520, Dpto. 3B"
-                               required
-                               pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s,.-]+"
-                               title="Letras, números y comas">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Teléfono:</label>
-                        <input type="tel"
-                               name="telefono"
-                               id="telefono"
-                               placeholder="Ej: 1165324789"
-                               required
-                               pattern="[0-9]{6,15}"
-                               title="Solo números">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Correo electrónico:</label>
-                        <input type="email"
-                               name="correo"
-                               id="correo"
-                               placeholder="Ej: maria.fernandez@gmail.com"
-                               required
-                               title="Formato válido: ejemplo@dominio.com">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Fecha de nacimiento:</label>
-                        <input type="date"
-                               name="fechaNacimiento"
-                               id="fechaNacimiento"
-                               required>
-                    </div>
-
-                    <div class="form-row checkbox-row">
-                        <label for="esEstudiante">Estudiante</label>
-                        <input type="checkbox" name="esEstudiante" id="esEstudiante">
-                    </div>
-
-                    <div class="form-row pic-row">
-                        <label for="btnFoto">Foto del miembro </label>
-                        <button type="button"
-                                id="btnFoto"
-                                disabled
-                                title="Función no disponible aún">
-                            📷 Tomar Foto
-                        </button>
-                    </div>
-
-                </fieldset>
-
-                <!-- 🔸 Membresía -->
-                <fieldset>
-                    <legend>Membresía</legend>
-
-                    <div class="membership-select">
-                        <div class="membership-row">
-                            <input type="text" id="membresiaTipo" placeholder="Seleccionar tipo..." readonly>
-                            <input type="hidden" name="membresiaId" id="membresiaId">
-                            <button type="button" id="btnSelectMembership">Elegir Membresía</button>
-                        </div>
-
-                        <div id="membershipSummary" class="summary-box">
-                            <div class="summary-line">
-                                <p>💰 Costo base: <span id="costoBase">-</span></p>
-                                <p>🎓 Descuento aplicado: <span id="descuento">%0</span></p>
-                            </div>
-                            <div class="summary-total">
-                                <strong>Total a pagar: <span id="totalPagar">-</span></strong>
-                                <button type="button" id="btnPagar" class="btn-pagar">💳 Realizar Pago</button>
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
-
-                <!-- 🔸 Botón de envío -->
-                <button type="submit" id="btnCrear" disabled>Registrar Miembro</button>
-                <div id="memberFormResult"></div>
-            </form>
-
-            <!-- 🔸 Modal de membresías -->
-            <div id="membershipModal" class="modal">
-                <div class="modal-content">
-                    <span class="close">&times;</span>
-                    <h3>Seleccionar tipo de membresía</h3>
-                    <table id="membershipTable">
-                        <thead>
-                            <tr>
-                                <th>Tipo</th>
-                                <th>Duración</th>
-                                <th>Costo</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
+            <div class="form-row">
+              <label for="nombre">Nombre:</label>
+              <input type="text"
+                     name="nombre"
+                     id="nombre"
+                     placeholder="Ej: María Fernández"
+                     required
+                     pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+"
+                     title="Solo letras y espacios">
             </div>
-        </section>
 
+            <div class="form-row">
+              <label for="dni">DNI:</label>
+              <input type="text"
+                     name="dni"
+                     id="dni"
+                     placeholder="Ej: 40876932"
+                     required
+                     pattern="[0-9]{7,10}"
+                     title="Solo números">
+            </div>
 
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./members.html" class="btn-back">⬅️ Volver atrás</a>
+            <div class="form-row">
+              <label for="direccion">Dirección:</label>
+              <input type="text"
+                     name="direccion"
+                     id="direccion"
+                     placeholder="Ej: Calle Belgrano 1520, Dpto. 3B"
+                     required
+                     pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s,.-]+"
+                     title="Letras, números y comas">
+            </div>
+
+            <div class="form-row">
+              <label for="telefono">Teléfono:</label>
+              <input type="tel"
+                     name="telefono"
+                     id="telefono"
+                     placeholder="Ej: 1165324789"
+                     required
+                     pattern="[0-9]{6,15}"
+                     title="Solo números">
+            </div>
+
+            <div class="form-row">
+              <label for="correo">Correo electrónico:</label>
+              <input type="email"
+                     name="correo"
+                     id="correo"
+                     placeholder="Ej: maria.fernandez@gmail.com"
+                     required
+                     title="Formato válido: ejemplo@dominio.com">
+            </div>
+
+            <div class="form-row">
+              <label for="fechaNacimiento">Fecha de nacimiento:</label>
+              <input type="date"
+                     name="fechaNacimiento"
+                     id="fechaNacimiento"
+                     required>
+            </div>
+
+            <div class="form-row checkbox-row">
+              <label for="esEstudiante">Estudiante</label>
+              <input type="checkbox" name="esEstudiante" id="esEstudiante">
+            </div>
+
+            <div class="form-row pic-row">
+              <label for="btnFoto">Foto del miembro</label>
+              <button type="button"
+                      id="btnFoto"
+                      disabled
+                      title="Función no disponible aún">
+                <i data-lucide="camera" class="icon-inline"></i>
+                <span>Tomar Foto</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Membresía</legend>
+
+            <div class="membership-select">
+              <div class="membership-row">
+                <input type="text" id="membresiaTipo" placeholder="Seleccionar tipo..." readonly>
+                <input type="hidden" name="membresiaId" id="membresiaId">
+                <button type="button" id="btnSelectMembership">Elegir Membresía</button>
+              </div>
+
+              <div id="membershipSummary" class="summary-box">
+                <div class="summary-line">
+                  <p>
+                    <i data-lucide="coins" class="icon-inline"></i>
+                    <span>Costo base: <span id="costoBase">-</span></span>
+                  </p>
+                  <p>
+                    <i data-lucide="graduation-cap" class="icon-inline"></i>
+                    <span>Descuento aplicado: <span id="descuento">%0</span></span>
+                  </p>
+                </div>
+                <div class="summary-total">
+                  <strong>Total a pagar: <span id="totalPagar">-</span></strong>
+                  <button type="button" id="btnPagar" class="btn-pagar">
+                    <i data-lucide="credit-card" class="icon-inline"></i>
+                    <span>Realizar Pago</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" id="btnCrear" disabled>Registrar Miembro</button>
+          <div id="memberFormResult"></div>
+        </form>
+
+        <div id="membershipModal" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Seleccionar tipo de membresía</h3>
+            <table id="membershipTable">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Duración</th>
+                  <th>Costo</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
-    </main>
+      </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
+      <div class="back-container">
+        <a href="./members.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <script type="module" src="../js/pages/members.js"></script>
-    <script>
-        
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('userRole');
-            showCloseSession('Sesión cerrada correctamente');
-            setTimeout(() => window.location.href = 'login.html', 2000);
-        });
-    </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/pages/members.js"></script>
+  <script>
+    lucide.createIcons();
 
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

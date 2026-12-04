@@ -1,5 +1,11 @@
 import { openModal, closeModal, setupModalCloseHandlers } from "../../utils/modal.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 export function setupMembershipSelector(onSelect) {
     const modalId = "membershipModal";
     const tbody = document.querySelector(`#${modalId} tbody`);
@@ -23,7 +29,12 @@ export function setupMembershipSelector(onSelect) {
                 <td>${m.tipo}</td>
                 <td>${m.tipo === "Diaria" ? 1 : m.tipo === "Semanal" ? 7 : m.tipo === "Mensual" ? 30 : 365} días</td>
                 <td>$${m.costo}</td>
-                <td><button class="btnSelect">Seleccionar</button></td>
+                <td>
+                    <button type="button" class="btnSelect" style="display:inline-flex;align-items:center;gap:6px;">
+                        <i data-lucide="check" class="icon-inline"></i>
+                        <span>Seleccionar</span>
+                    </button>
+                </td>
             `;
             tbody.appendChild(tr);
 
@@ -32,6 +43,8 @@ export function setupMembershipSelector(onSelect) {
                 closeModal(modalId);
             });
         });
+
+        refreshIcons(tbody);
     }
 
     return {

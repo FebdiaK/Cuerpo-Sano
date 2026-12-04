@@ -1,91 +1,161 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Registrar Entrenador</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/pages/trainers.css" />
-    <link rel="stylesheet" href="../css/components/modal.css" />
-    <link rel="stylesheet" href="../css/base/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Registrar Entrenador</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/trainers.css" />
+  <link rel="stylesheet" href="../css/components/modal.css" />
 </head>
 <body>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
 
-    <!-- Header unificado -->
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html" class="active" aria-current="page">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="main-content register-trainer-content">
+      <section class="form-section">
+        <h2>Registrar Nuevo Entrenador</h2>
+
+        <form id="trainerForm">
+          <fieldset>
+            <legend>Datos del entrenador</legend>
+
+            <div class="form-row">
+              <label for="nombre">Nombre:</label>
+              <input type="text" name="nombre" placeholder="Ej: Pablo Lopez" id="nombre" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo letras y espacios">
+            </div>
+
+            <div class="form-row">
+              <label for="dni">DNI:</label>
+              <input type="text" name="dni" placeholder="Ej: 38765432" id="dni" required pattern="[0-9]{7,10}" title="Solo números">
+            </div>
+
+            <div class="form-row">
+              <label for="direccion">Dirección:</label>
+              <input type="text" name="direccion" placeholder="Ej: Av. San Martín 2450, Piso 2" id="direccion" required pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s,.-]+" title="Letras, números y comas">
+            </div>
+
+            <div class="form-row">
+              <label for="telefono">Teléfono:</label>
+              <input type="tel" name="telefono" placeholder="Ej: 1132456789" id="telefono" required pattern="[0-9]{6,15}" title="Solo números">
+            </div>
+
+            <div class="form-row">
+              <label for="fechaNacimiento">Fecha de nacimiento:</label>
+              <input type="date" name="fechaNacimiento" id="fechaNacimiento" required>
+            </div>
+          </fieldset>
+
+          <button type="submit">Registrar Entrenador</button>
+          <div id="trainerFormResult"></div>
+        </form>
+      </section>
+
+      <div class="back-container">
+        <a href="./trainers.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
         </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main>
-        <section class="form-section">
-            <h2>Registrar Nuevo Entrenador</h2>
-            <form id="trainerForm">
-                <fieldset>
-                    <legend>Datos del entrenador</legend>
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
-                    <div class="form-row">
-                        <label>Nombre:</label>
-                        <input type="text" name="nombre" placeholder="Ej: Pablo Lopez" id="nombre" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo letras y espacios">
-                    </div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/features/trainers/trainerRegistration.js"></script>
+  <script>
+    lucide.createIcons();
 
-                    <div class="form-row">
-                        <label>DNI:</label>
-                        <input type="text" name="dni" placeholder="Ej: 38765432" id="dni" required pattern="[0-9]{7,10}" title="Solo números">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Dirección:</label>
-                        <input type="text" name="direccion" placeholder="Ej: Av. San Martín 2450, Piso 2" id="direccion" required pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s,.-]+" title="Letras, números y comas">
-                    </div>
-
-                    <div class="form-row">
-                        <label>Teléfono:</label>
-                        <input type="tel" name="telefono" placeholder="Ej: 1132456789" id="telefono" required pattern="[0-9]{6,15}" title="Solo números">
-                    </div>
-
-
-                    <div class="form-row">
-                        <label>Fecha de nacimiento:</label>
-                        <input type="date" name="fechaNacimiento" id="fechaNacimiento" required>
-                    </div>
-                </fieldset>
-
-                <button type="submit">Registrar Entrenador</button>
-                <div id="trainerFormResult"></div>
-            </form>
-        </section>
-
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./trainers.html" class="btn-back">⬅️ Volver atrás</a>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
-
-    <script type="module" src="../js/features/trainers/trainerRegistration.js"></script>
-    <script>
-        
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('userRole');
-            showCloseSession('Sesión cerrada correctamente');
-            setTimeout(() => window.location.href = 'login.html', 2000);
-        });
-    </script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

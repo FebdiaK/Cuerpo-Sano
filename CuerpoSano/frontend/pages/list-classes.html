@@ -1,129 +1,211 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Listado de Clases</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/base/style.css" />
-    <link rel="stylesheet" href="../css/pages/classes.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Listado de Clases</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/classes.css" />
 </head>
 <body>
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
+
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html" class="active" aria-current="page">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="main-content list-class-content">
+      <section class="list-section">
+        <div class="table-header">
+          <h2>Listado de Clases</h2>
+          <button id="btnPrint" type="button" class="btn-print">
+            <i data-lucide="printer" class="icon-inline"></i>
+            <span>Imprimir</span>
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="classesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Actividad</th>
+                <th>Entrenador</th>
+                <th>Hora Inicio</th>
+                <th>Hora Fin</th>
+                <th>Inscriptos</th>
+                <th>Cupo</th>
+                <th class="acciones-col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="back-container">
+        <a href="./classes.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
         </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main class="main-content">
-        <section class="list-section">
-            <div class="table-header">
-                <h2>Listado de Clases</h2>
-                <button id="btnPrint" class="btn-print">🖨️ Imprimir</button>
-            </div>
-            <div class="table-wrapper">
-                <table id="classesTable">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Actividad</th>
-                            <th>Entrenador</th>
-                            <th>Hora Inicio</th>
-                            <th>Hora Fin</th>
-                            <th>Inscriptos</th>
-                            <th>Cupo</th>
-                            <th class="acciones-col">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./classes.html" class="btn-back">⬅️ Volver atrás</a>
-        </div>
-    </main>
-
-    <!-- Modal de confirmación de eliminación -->
-    <div id="deleteModal" class="hidden">
-        <div class="modal-content">
-            <span class="closeDeleteModal">&times;</span>
-            <h3>¿Eliminar clase?</h3>
-            <p>Esta acción no se puede deshacer.</p>
-            <div class="modal-actions">
-                <button id="confirmDeleteBtn" class="btn-confirm">Eliminar</button>
-                <button id="cancelDeleteBtn" class="btn-cancel">Cancelar</button>
-            </div>
-        </div>
+  <!-- Modal de confirmación de eliminación -->
+  <div id="deleteModal" class="hidden">
+    <div class="modal-content">
+      <button type="button" class="closeDeleteModal" aria-label="Cerrar modal de eliminación">&times;</button>
+      <h3>
+        <i data-lucide="trash-2" class="icon-inline"></i>
+        <span>¿Eliminar clase?</span>
+      </h3>
+      <p>Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" type="button" class="btn-confirm">Eliminar</button>
+        <button id="cancelDeleteBtn" type="button" class="btn-cancel">Cancelar</button>
+      </div>
     </div>
+  </div>
 
-    <!-- Modal de miembros inscriptos -->
-    <div id="miembrosModal" class="hidden">
-        <div class="modal-content">
-            <span class="closeMiembrosModal">&times;</span>
-            <h3>👥 Miembros Inscriptos</h3>
-            <div id="miembrosModalBody">
-                <p>Cargando miembros...</p>
-            </div>
-        </div>
+  <!-- Modal de miembros inscriptos -->
+  <div id="miembrosModal" class="hidden">
+    <div class="modal-content">
+      <button type="button" class="closeMiembrosModal" aria-label="Cerrar modal de miembros">&times;</button>
+      <h3>
+        <i data-lucide="users" class="icon-inline"></i>
+        <span>Miembros Inscriptos</span>
+      </h3>
+      <div id="miembrosModalBody">
+        <p>Cargando miembros...</p>
+      </div>
     </div>
+  </div>
 
-    <!-- Modal de registro asistencia -->
-    <div id="attendanceModal" class="modal hidden">
-        <div class="modal-content">
-            <h3>Control de Asistencia</h3>
+  <!-- Modal de registro asistencia -->
+  <div id="attendanceModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>
+        <i data-lucide="clipboard-check" class="icon-inline"></i>
+        <span>Control de Asistencia</span>
+      </h3>
 
-            <div class="attendance-summary">
-                <p><strong>Clase:</strong> <span id="attendanceClaseNombre"></span></p>
-                <p><strong>Entrenador:</strong> <span id="attendanceEntrenadorNombre"></span></p>
-            </div>
+      <div class="attendance-summary">
+        <p><strong>Clase:</strong> <span id="attendanceClaseNombre"></span></p>
+        <p><strong>Entrenador:</strong> <span id="attendanceEntrenadorNombre"></span></p>
+      </div>
 
-            <h4>Miembros Inscriptos</h4>
-            <div id="attendanceMiembrosList" class="attendance-list">
-                <!-- Se cargan dinámicamente -->
-            </div>
+      <h4>Miembros Inscriptos</h4>
+      <div id="attendanceMiembrosList" class="attendance-list"></div>
 
-            <div class="entrenador-check">
-                <label>
-                    <input type="checkbox" id="entrenadorAsistio" />
-                    Entrenador presente
-                </label>
-            </div>
+      <div class="entrenador-check">
+        <label>
+          <input type="checkbox" id="entrenadorAsistio" />
+          Entrenador presente
+        </label>
+      </div>
 
-            <div class="attendance-buttons">
-                <button id="btnGuardarAsistencia" class="btn-confirm">Guardar</button>
-                <button id="btnCancelarAsistencia" class="btn-cancel">Cancelar</button>
-            </div>
-        </div>
+      <div class="attendance-buttons">
+        <button id="btnGuardarAsistencia" type="button" class="btn-confirm">Guardar</button>
+        <button id="btnCancelarAsistencia" type="button" class="btn-cancel">Cancelar</button>
+      </div>
     </div>
+  </div>
 
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/features/classes/classList.js"></script>
+  <script>
+    lucide.createIcons();
 
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
-
-    <script type="module" src="../js/features/classes/classList.js"></script>
-    <script>
-        
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('userRole');
-            showCloseSession('Sesión cerrada correctamente');
-            setTimeout(() => window.location.href = 'login.html', 2000);
-        });
-    </script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

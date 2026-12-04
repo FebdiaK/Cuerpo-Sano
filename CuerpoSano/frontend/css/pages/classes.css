@@ -1,110 +1,115 @@
-/* ===== Contenedor principal ===== */
-main {
+/* ===== Contenedores internos junto al sidebar ===== */
+.register-class-content,
+.consult-class-content,
+.list-class-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px;
-    background-color: #f6f7fb;
 }
 
 /* ===== Sección de formulario ===== */
 .form-section {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    padding: 30px 40px;
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(15, 23, 42, 0.06));
+    padding: 28px 36px;
     max-width: 700px;
     width: 100%;
     margin-bottom: 10px;
 }
 
-    .form-section h2 {
-        color: #1976d2;
-        text-align: center;
-        margin-bottom: 25px;
-        font-size: 1.6rem;
-    }
+.form-section h2 {
+    color: var(--primary, #1976d2);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
 
 /* ===== Formulario ===== */
 #classForm fieldset {
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-sm, 8px);
     margin-bottom: 20px;
     padding: 20px;
-    background-color: #fafafa;
+    background-color: var(--bg-body, #f8fafc);
 }
 
 #classForm legend {
-    color: #1976d2;
-    font-weight: bold;
+    color: var(--primary, #1976d2);
+    font-weight: 600;
+    padding: 0 6px;
 }
 
 #classForm label {
     display: block;
     margin-top: 10px;
     font-weight: 500;
-    color: #333;
+    color: var(--text-primary, #1e293b);
 }
 
 #classForm input,
 #classForm select {
     width: 100%;
-    padding: 10px;
+    padding: 10px 12px;
     margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
     font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--bg-surface, #ffffff);
+    color: var(--text-primary, #1e293b);
     box-sizing: border-box;
-    transition: all 0.3s;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-    #classForm input:focus,
-    #classForm select:focus {
-        border-color: #1976d2;
-        box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
-        outline: none;
-    }
+#classForm input:focus,
+#classForm select:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
 
 /* ===== Botón de registrar ===== */
 #classForm button[type="submit"] {
     display: block;
     width: 100%;
-    background-color: #1976d2;
-    color: #fff;
-    font-weight: bold;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    font-weight: 600;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-sm, 8px);
     padding: 12px;
     font-size: 1rem;
     cursor: pointer;
     margin-top: 15px;
-    transition: background-color 0.3s;
+    transition: background-color 0.25s ease, transform 0.1s ease;
 }
 
-    #classForm button[type="submit"]:hover {
-        background-color: #1259a7;
-    }
-
-/* ===== Sección de listado ===== */
-
-/* ======== ESTILOS UNIFICADOS CON TRAINERS.CSS ======== */
+#classForm button[type="submit"]:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
 
 /* ===== Sección de listado ===== */
 .list-section {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(0, 0, 0, 0.08));
     padding: 25px 30px;
     width: 100%;
     max-width: 1200px;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
-    .list-section h2 {
-        color: #1976d2;
-        margin-bottom: 20px;
-        text-align: center;
-    }
+.list-section h2 {
+    color: var(--primary, #1976d2);
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
 
 /* ===== Contenedor de tabla ===== */
 .table-wrapper {
@@ -117,69 +122,76 @@ main {
 #miembrosTable {
     width: 100%;
     border-collapse: collapse;
-    background-color: #fff;
+    background-color: var(--bg-surface, #ffffff);
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     min-width: 700px;
 }
 
-    #classesTable th,
-    #classesTable td,
-    #miembrosTable th,
-    #miembrosTable td {
-        padding: 10px 12px;
-        border-bottom: 1px solid #e0e0e0;
-        text-align: left;
-        font-size: 0.95rem;
-    }
+#classesTable th,
+#classesTable td,
+#miembrosTable th,
+#miembrosTable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 0.95rem;
+}
 
-    #classesTable th,
-    #miembrosTable th {
-        background-color: #1976d2;
-        color: #fff;
-        font-weight: 600;
-    }
+#classesTable th,
+#miembrosTable th {
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    font-weight: 600;
+}
 
-    #classesTable tr:hover,
-    #miembrosTable tr:hover {
-        background-color: #f5f5f5;
-    }
+#classesTable tr:hover,
+#miembrosTable tr:hover {
+    background-color: #f1f5f9;
+}
 
 /* ===== Botones de acción ===== */
 .btn-edit,
 .btn-delete,
 .btn-ver-miembros,
 .btn-asistencia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 6px 12px;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm, 6px);
     cursor: pointer;
     font-size: 0.9rem;
-    transition: 0.2s;
+    transition: background-color 0.2s ease, transform 0.1s ease;
     font-weight: 500;
 }
 
-.btn-ver-miembros {
-    background-color: #1976d2;
-    color: white;
-    margin-right: 6px;
+.btn-edit,
+.btn-ver-miembros,
+.btn-asistencia {
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
 }
 
-    .btn-ver-miembros:hover {
-        background-color: #1259a7;
-    }
+.btn-edit:hover,
+.btn-ver-miembros:hover,
+.btn-asistencia:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
 
 .btn-delete {
-    background-color: #d32f2f;
-    color: white;
+    background-color: var(--danger, #d32f2f);
+    color: #ffffff;
 }
 
-    .btn-delete:hover {
-        background-color: #b71c1c;
-    }
+.btn-delete:hover {
+    background-color: var(--danger-hover, #b71c1c);
+}
 
-/* ===== Modales (eliminación y miembros) ===== */
+/* ===== Modales ===== */
 .modal,
 #deleteModal,
 #miembrosModal {
@@ -191,36 +203,41 @@ main {
     width: 100%;
     height: 100%;
     overflow-y: auto;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(15, 23, 42, 0.5);
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
 
-    .modal.active,
-    #deleteModal:not(.hidden),
-    #miembrosModal:not(.hidden) {
-        display: flex;
-    }
+.modal.active,
+#deleteModal:not(.hidden),
+#miembrosModal:not(.hidden) {
+    display: flex;
+}
 
 .modal-content {
     position: relative;
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 30px 35px;
-    width: 90%;
-    max-width: 900px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    animation: modalFadeIn 0.3s ease-out;
+    background-color: var(--bg-surface, #ffffff);
+    border-radius: var(--radius-md, 12px);
+    padding: 25px 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: var(--shadow-md, 0 6px 20px rgba(0, 0, 0, 0.2));
+    animation: modalFadeIn 0.25s ease-out;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+}
+
+#miembrosModal .modal-content {
+    max-width: 800px;
+    width: 90%;
 }
 
 @keyframes modalFadeIn {
     from {
         opacity: 0;
-        transform: translateY(-30px) scale(0.95);
+        transform: translateY(-20px) scale(0.96);
     }
 
     to {
@@ -229,20 +246,10 @@ main {
     }
 }
 
-#miembrosModal .modal-content {
-    background-color: #fff;
-    padding: 20px 25px;
-    border-radius: 10px;
-    max-width: 800px;
-    width: 90%;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* ===== Encabezado de modal ===== */
 .modal-content h3 {
     margin: 0;
-    font-size: 1.5rem;
-    color: #1976d2;
+    font-size: 1.45rem;
+    color: var(--primary, #1976d2);
     font-weight: 600;
     display: flex;
     justify-content: center;
@@ -250,27 +257,49 @@ main {
     gap: 10px;
 }
 
-/* ===== Botón de cierre ===== */
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.modal-content input:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
+
 .closeDeleteModal,
 .closeMiembrosModal {
     position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 1.5rem;
+    top: 12px;
+    right: 16px;
+    font-size: 1.4rem;
     font-weight: bold;
     cursor: pointer;
-    color: #555;
+    color: var(--text-secondary, #475569);
     background: none;
     border: none;
     transition: color 0.2s;
 }
 
-    .closeDeleteModal:hover,
-    .closeMiembrosModal:hover {
-        color: #000;
-    }
+.closeDeleteModal:hover,
+.closeMiembrosModal:hover {
+    color: var(--text-primary, #1e293b);
+}
 
-/* ===== Cuerpo del modal ===== */
 #miembrosModalBody {
     text-align: center !important;
     max-height: 70vh;
@@ -278,147 +307,149 @@ main {
     padding-top: 10px;
 }
 
-    #miembrosModalBody::-webkit-scrollbar {
-        width: 8px;
-    }
+#miembrosModalBody::-webkit-scrollbar {
+    width: 8px;
+}
 
-    #miembrosModalBody::-webkit-scrollbar-thumb {
-        background-color: rgba(25,118,210,0.5);
-        border-radius: 4px;
-    }
+#miembrosModalBody::-webkit-scrollbar-thumb {
+    background-color: rgba(25, 118, 210, 0.5);
+    border-radius: 4px;
+}
 
-    #miembrosModalBody::-webkit-scrollbar-track {
-        background-color: #f1f1f1;
-    }
+#miembrosModalBody::-webkit-scrollbar-track {
+    background-color: #f1f5f9;
+}
 
-/* ===== Modal confirmación ===== */
-.modal-actions {
+.modal-actions,
+.modal-buttons {
     display: flex;
-    justify-content: space-around;
+    justify-content: flex-end;
     gap: 10px;
+    margin-top: 16px;
 }
 
 .btn-confirm {
-    background-color: #d32f2f;
-    color: white;
+    background-color: var(--danger, #d32f2f);
+    color: #ffffff;
     border: none;
     padding: 8px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm, 6px);
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s;
+    transition: background-color 0.25s ease;
 }
 
-    .btn-confirm:hover {
-        background-color: #b71c1c;
-    }
+.btn-confirm:hover {
+    background-color: var(--danger-hover, #b71c1c);
+}
 
-.btn-cancel {
-    background-color: #e0e0e0;
-    color: #333;
+.btn-cancel,
+.modal-buttons button#btnCancelClassEdit {
+    background-color: #e2e8f0;
+    color: var(--text-primary, #1e293b);
     border: none;
     padding: 8px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm, 6px);
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s;
+    transition: background-color 0.25s ease;
 }
 
-    .btn-cancel:hover {
-        background-color: #ccc;
-    }
+.btn-cancel:hover,
+.modal-buttons button#btnCancelClassEdit:hover {
+    background-color: #cbd5e1;
+}
 
-/* ===== Responsividad ===== */
-@media (max-width: 768px) {
-    #classesTable th,
-    #classesTable td,
-    #miembrosTable th,
-    #miembrosTable td {
-        padding: 8px 10px;
-        font-size: 0.85rem;
-    }
+.modal-buttons button[type="submit"] {
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm, 6px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
 
-    .modal-content {
-        width: 100%;
-        padding: 20px;
-    }
-
-        .modal-content h3 {
-            font-size: 1.2rem;
-        }
+.modal-buttons button[type="submit"]:hover {
+    background-color: var(--primary-hover, #1259a7);
 }
 
 /* ===== Botón volver ===== */
 .back-container {
     text-align: center;
-    margin-bottom: 40px;
+    margin-top: 12px;
+    margin-bottom: 24px;
 }
-
-/* ===== Tarjeta de información de la clase ===== */
 
 /* ===== Sección de búsqueda ===== */
 .search-section {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(0, 0, 0, 0.08));
     padding: 25px 30px;
     width: 100%;
     max-width: 400px;
     margin-bottom: 20px;
 }
 
-    .search-section label {
-        font-weight: 500;
-        color: #333;
-        display: block;
-        margin-bottom: 8px;
-    }
+.search-section label {
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+    display: block;
+    margin-bottom: 8px;
+}
 
-    .search-section input {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 1rem;
-        margin-bottom: 10px;
-        box-sizing: border-box;
-        transition: all 0.3s;
-    }
+.search-section input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
 
-        .search-section input:focus {
-            border-color: #1976d2;
-            box-shadow: 0 0 5px rgba(25,118,210,0.3);
-            outline: none;
-        }
+.search-section input:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
 
-    .search-section button {
-        background-color: #1976d2;
-        color: #fff;
-        border: none;
-        border-radius: 8px;
-        padding: 12px;
-        font-weight: bold;
-        cursor: pointer;
-        width: 100%;
-        transition: background-color 0.3s;
-    }
+.search-section button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.25s ease;
+}
 
-        .search-section button:hover {
-            background-color: #1259a7;
-        }
+.search-section button:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
 
-/* Contenedor por defecto: oculto y sin estilo de tarjeta */
+/* ===== Tarjeta de información de la clase ===== */
 .class-data.hidden {
     display: none;
 }
 
-/* Cuando tiene contenido */
 .class-data {
-    display: block; /* se muestra cuando quitás la clase hidden */
-    background-color: #ffffff;
+    display: block;
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
     padding: 20px 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.08));
     margin-top: 20px;
     max-width: 700px;
     width: 100%;
@@ -426,181 +457,42 @@ main {
     line-height: 1.6;
 }
 
-    .class-data h3 {
-        margin-top: 0;
-        color: #333333;
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-    }
-
-    .class-data p {
-        margin: 5px 0;
-    }
-
-    .class-data strong {
-        color: #0f62fe;
-    }
-
-.class-section {
-    background-color: #b1d8ff;
-    border-left: 4px solid #1976d2;
-    padding: 15px 20px;
-    border-radius: 8px;
+.class-data h3 {
+    margin-top: 0;
+    color: var(--text-primary, #1e293b);
+    font-size: 1.5rem;
     margin-bottom: 15px;
 }
 
-    .class-section h4 {
-        margin-top: 0;
-        color: #1976d2;
-        font-size: 1.1rem;
-        margin-bottom: 10px;
-    }
-
-
-/* Responsive */
-@media (max-width: 768px) {
-    .class-data {
-        padding: 15px 20px;
-    }
-
-        .class-data h3 {
-            font-size: 1.3rem;
-        }
+.class-data p {
+    margin: 5px 0;
 }
 
-/* ===== Secciones internas de información de clase ===== */
+.class-data strong {
+    color: var(--primary, #1976d2);
+}
+
 .class-section {
-    background-color: #b1d8ff; /* color suave para diferenciar secciones */
-    border-left: 4px solid #1976d2; /* barra lateral azul */
+    background-color: var(--accent-sky-light, #e0f2fe);
+    border-left: 4px solid var(--primary, #1976d2);
     padding: 15px 20px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm, 8px);
     margin-bottom: 15px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-    .class-section h4 {
-        margin-top: 0;
-        color: #1976d2;
-        font-size: 1.1rem;
-        margin-bottom: 10px;
-    }
-
-    /* Resaltar datos clave */
-    .class-section p strong {
-        color: #0f62fe;
-    }
-
-/* Responsive: se adapta a pantallas pequeñas */
-@media (max-width: 768px) {
-    .class-section {
-        padding: 12px 15px;
-    }
-
-        .class-section h4 {
-            font-size: 1rem;
-        }
-
-    .class-data {
-        padding: 15px 20px;
-    }
-
-        .class-data h3 {
-            font-size: 1.3rem;
-        }
+.class-section h4 {
+    margin-top: 0;
+    color: var(--primary, #1976d2);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
 }
 
-/* ===== Modal de edición de clase ===== */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.5);
+.class-section-header {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    z-index: 1000;
 }
-
-    .modal.hidden {
-        display: none;
-    }
-
-.modal-content {
-    background-color: #fff;
-    padding: 25px 30px;
-    border-radius: 12px;
-    width: 100%;
-    max-width: 500px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    position: relative;
-}
-
-    .modal-content h3 {
-        margin-top: 0;
-        color: #1976d2;
-        font-size: 1.5rem;
-        text-align: center;
-    }
-
-    .modal-content label {
-        display: block;
-        margin-top: 10px;
-        font-weight: 500;
-        color: #333;
-    }
-
-    .modal-content input {
-        width: 10%;
-        padding: 10px;
-        margin-top: 5px;
-        border: 1px solid #ccc;
-        border-radius: 6px;
-        font-size: 1rem;
-        box-sizing: border-box;
-        transition: all 0.3s;
-    }
-
-        .modal-content input:focus {
-            border-color: #1976d2;
-            box-shadow: 0 0 5px rgba(25,118,210,0.3);
-            outline: none;
-        }
-
-.modal-buttons {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 20px;
-    gap: 10px;
-}
-
-    .modal-buttons button {
-        padding: 10px 15px;
-        border-radius: 6px;
-        border: none;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background-color 0.3s;
-    }
-
-        .modal-buttons button[type="submit"] {
-            background-color: #1976d2;
-            color: #fff;
-        }
-
-            .modal-buttons button[type="submit"]:hover {
-                background-color: #1259a7;
-            }
-
-        .modal-buttons button#btnCancelClassEdit {
-            background-color: #ccc;
-            color: #333;
-        }
-
-            .modal-buttons button#btnCancelClassEdit:hover {
-                background-color: #aaa;
-            }
 
 /* ===== Toast de confirmación ===== */
 .toast {
@@ -608,206 +500,81 @@ main {
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #1976d2;
-    color: white;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
     padding: 12px 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    border-radius: var(--radius-sm, 8px);
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.2));
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s;
     z-index: 1100;
 }
 
-    .toast.show {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-/* Encabezado de sección con botón editar */
-.class-section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.toast.show {
+    opacity: 1;
+    pointer-events: auto;
 }
 
-/* Mejor estilo para el select en el modal de inscripción */
+/* ===== Select en modal de inscripción ===== */
 #selectMember {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
     font-size: 1rem;
     box-sizing: border-box;
-    background-color: #fff;
-    transition: all 0.3s;
-    appearance: none; /* elimina la flecha por defecto del navegador */
+    background-color: var(--bg-surface, #ffffff);
+    transition: all 0.2s ease;
+    appearance: none;
     cursor: pointer;
 }
 
-    #selectMember:focus {
-        border-color: #1976d2;
-        box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
-        outline: none;
-    }
+#selectMember:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
 
-/* Opcional: agregar flecha personalizada para que se vea más moderno */
 #selectMember-wrapper {
     position: relative;
     width: 100%;
 }
 
-    #selectMember-wrapper::after {
-        content: "▾"; /* flecha */
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        color: #1976d2;
-        font-size: 0.9rem;
-    }
-
-/* ======== Estilos adicionales para listado de clases ======== */
-
-/* Botones de acción en tabla */
-.btn-edit,
-.btn-delete {
-    padding: 6px 12px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: 0.2s;
-}
-
-.btn-edit {
-    background-color: #1976d2;
-    color: white;
-}
-
-    .btn-edit:hover {
-        background-color: #1259a7;
-    }
-
-.btn-delete {
-    background-color: #d32f2f;
-    color: white;
-}
-
-    .btn-delete:hover {
-        background-color: #b71c1c;
-    }
-
-/* ===== Modal de confirmación de eliminación ===== */
-#deleteModal {
-    display: flex; /* <-- clave para centrar el modal */
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    z-index: 1000; /* que esté por encima de todo */
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.5);
-}
-
-    #deleteModal.hidden {
-        display: none; /* cuando tiene la clase hidden, se oculta */
-    }
-
-    #deleteModal .modal-content {
-        background-color: white;
-        padding: 25px 30px;
-        border-radius: 12px;
-        text-align: center;
-        width: 350px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        position: relative;
-    }
-
-    #deleteModal h3 {
-        margin-top: 0;
-        color: #1976d2;
-        font-size: 1.4rem;
-        margin-bottom: 10px;
-    }
-
-    #deleteModal p {
-        color: #333;
-        margin-bottom: 20px;
-    }
-
-.modal-actions {
-    display: flex;
-    justify-content: space-around;
-    gap: 10px;
-}
-
-.btn-confirm {
-    background-color: #d32f2f;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: background-color 0.3s;
-}
-
-    .btn-confirm:hover {
-        background-color: #b71c1c;
-    }
-
-.btn-cancel {
-    background-color: #e0e0e0;
-    color: #333;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: background-color 0.3s;
-}
-
-    .btn-cancel:hover {
-        background-color: #ccc;
-    }
-
-.closeDeleteModal {
+#selectMember-wrapper::after {
+    content: "▾";
     position: absolute;
-    top: 10px;
-    right: 14px;
-    cursor: pointer;
-    font-size: 1.3rem;
-    color: #666;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--primary, #1976d2);
+    font-size: 0.9rem;
 }
-
-    .closeDeleteModal:hover {
-        color: #000;
-    }
 
 /* ===== Botón de impresión ===== */
 .btn-print {
-    background-color: #007bff;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
     border: none;
     padding: 8px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm, 6px);
     margin: 7px;
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.25s ease;
 }
 
-    .btn-print:hover {
-        background-color: #0056b3;
-    }
+.btn-print:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
 
 /* ===== Estilos específicos para impresión ===== */
 @media print {
-    /* Ocultar todo excepto el listado */
     body * {
         visibility: hidden;
     }
@@ -815,7 +582,8 @@ main {
     .btn-print,
     .back-container,
     .footer,
-    header {
+    header,
+    .sidebar {
         display: none !important;
     }
 
@@ -835,17 +603,15 @@ main {
         overflow: visible !important;
     }
 
-    /* Asegurar que el contenedor de tabla no limite el ancho */
     .table-wrapper {
         overflow: visible !important;
         width: 100% !important;
         display: block;
     }
 
-    /* Ajustes de tabla para impresión */
     .list-section table {
         width: 100% !important;
-        table-layout: fixed !important; /* evita que el contenido fuerce el ancho */
+        table-layout: fixed !important;
         border-collapse: collapse;
         border-spacing: 0;
         word-wrap: break-word;
@@ -860,76 +626,27 @@ main {
         word-break: break-word;
     }
 
-        /* Ocultar columna de acciones */
-        .list-section th:last-child,
-        .list-section td:last-child {
-            display: none !important;
-        }
+    .list-section th:last-child,
+    .list-section td:last-child {
+        display: none !important;
+    }
 
-    /* Evitar recortes o divisiones de filas */
     .list-section table,
     .list-section tr,
     .list-section td {
         page-break-inside: avoid;
     }
 
-    /* Mantener los colores */
     .list-section {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-    /* Control de página */
     @page {
         size: A4 portrait;
         margin: 0;
     }
 }
-
-/*#miembrosModal {
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    background-color: rgba(0, 0, 0, 0.4);
-    display: none;
-    justify-content: center;
-    align-items: center;
-}
-
-    #miembrosModal:not(.hidden) {
-        display: flex;
-    }
-
-    #miembrosModal .modal-content {
-        background-color: #fff;
-        padding: 20px 25px;
-        border-radius: 10px;
-        max-width: 800px;
-        width: 90%;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    #miembrosModal table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    #miembrosModal th, #miembrosModal td {
-        border: 1px solid #ccc;
-        padding: 8px;
-        text-align: center;
-    }
-
-    #miembrosModal th {
-        background-color: #1976d2;
-        color: white;
-    }
-
-*/
 
 /* ===== Botones dentro de la columna Acciones ===== */
 .action-buttons {
@@ -937,7 +654,8 @@ main {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 8px; /* por si en pantallas chicas no entran */
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 #attendanceModal {
@@ -948,89 +666,111 @@ main {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(15, 23, 42, 0.5);
     justify-content: center;
     align-items: center;
 }
 
-    #attendanceModal:not(.hidden) {
-        display: flex;
-    }
+#attendanceModal:not(.hidden) {
+    display: flex;
+}
 
-    #attendanceModal .modal-content {
-        background-color: #fff;
-        padding: 25px 30px;
-        border-radius: 12px;
-        width: 90%;
-        max-width: 500px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        animation: fadeIn 0.25s ease;
-    }
+#attendanceModal .modal-content {
+    background-color: var(--bg-surface, #ffffff);
+    padding: 25px 30px;
+    border-radius: var(--radius-md, 12px);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.2));
+    animation: fadeIn 0.25s ease;
+}
 
 .attendance-list {
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 8px);
     padding: 10px;
     margin-bottom: 20px;
 }
 
-    .attendance-list label {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 6px 0;
-    }
+.attendance-list label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0;
+}
 
 .entrenador-check {
     margin-bottom: 15px;
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
 }
 
-div:where(.swal2-container) input:where(.swal2-input), div:where(.swal2-container) input:where(.swal2-file), div:where(.swal2-container) textarea:where(.swal2-textarea), div:where(.swal2-container) select:where(.swal2-select), div:where(.swal2-container) div:where(.swal2-radio), div:where(.swal2-container) label:where(.swal2-checkbox) {
+.entrenador-check.asistio-previo {
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.entrenador-check.asistio-previo input {
+    cursor: not-allowed;
+    accent-color: #16a34a;
+}
+
+div:where(.swal2-container) input:where(.swal2-input),
+div:where(.swal2-container) input:where(.swal2-file),
+div:where(.swal2-container) textarea:where(.swal2-textarea),
+div:where(.swal2-container) select:where(.swal2-select),
+div:where(.swal2-container) div:where(.swal2-radio),
+div:where(.swal2-container) label:where(.swal2-checkbox) {
     margin: 0;
 }
 
 div:where(.swal2-container) div:where(.swal2-html-container) {
-    padding: 1em 1em 0em !important;
+    padding: 1em 1em 0 !important;
 }
-    div .swal2-popup {
+
+div .swal2-popup {
     padding: 0 !important;
     min-width: 400px !important;
     max-width: 550px !important;
     width: 500px !important;
 }
-    .asistencia-card {
-    background: #fff;
-    border-radius: 12px;
+
+.asistencia-card {
+    background: var(--bg-surface, #ffffff);
+    border-radius: var(--radius-md, 12px);
     padding: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     max-width: 450px;
     font-family: 'Inter', sans-serif;
-    color: #333;
+    color: var(--text-primary, #1e293b);
 }
+
 div:where(.swal2-actions) {
-    margin: 10px 0 10px 0 !important;
+    margin: 10px 0 !important;
 }
-    
 
-    .asistencia-header h3 {
-        margin: 0;
-        font-size: 1.3rem;
-        color: #1976d2;
-    }
+.asistencia-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--primary, #1976d2);
+}
 
-    .asistencia-header .label {
-        font-weight: 600;
-    }
+.asistencia-header .label {
+    font-weight: 600;
+}
 
 .asistencia-miembros {
     max-height: 280px;
     overflow-y: auto;
     margin: 15px 0;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-sm, 8px);
+    background: var(--bg-surface, #ffffff);
     font-family: 'Inter', sans-serif;
 }
 
@@ -1046,80 +786,76 @@ div:where(.swal2-actions) {
     background: #f1f5f9;
     font-weight: 600;
     font-size: 0.9rem;
-    color: #374151;
-    border-bottom: 1px solid #e5e7eb;
+    color: var(--text-primary, #1e293b);
+    border-bottom: 1px solid #e2e8f0;
     border-radius: 8px 8px 0 0;
 }
 
 .miembro-item {
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f1f5f9;
     transition: background 0.2s;
 }
 
-    .miembro-item:last-child {
-        border-bottom: none;
-    }
+.miembro-item:last-child {
+    border-bottom: none;
+}
 
-    .miembro-item:hover {
-        background: #f9fafb;
-    }
+.miembro-item:hover {
+    background: #f8fafc;
+}
 
-    .miembro-item.asistio-previo {
-        background: #c8e6c9; /* verde más fuerte que el anterior */
-        color: #2e7d32; /* verde oscuro, buen contraste */
-        font-weight: 600;
-        
-    }
+.miembro-item.asistio-previo {
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+}
 
-        .miembro-item.asistio-previo input {
-            cursor: not-allowed;
-            accent-color: #2ecc71; /* verde vibrante para el check */
-        }
+.miembro-item.asistio-previo input {
+    cursor: not-allowed;
+    accent-color: #16a34a;
+}
 
 .col-check {
     display: flex;
     justify-content: center;
 }
 
-    .col-check input[type="checkbox"] {
-        transform: scale(1.2);
-        accent-color: #1976d2;
-        cursor: pointer;
-    }
+.col-check input[type="checkbox"] {
+    transform: scale(1.2);
+    accent-color: var(--primary, #1976d2);
+    cursor: pointer;
+}
 
 .col-nombre {
-    color: #333;
+    color: var(--text-primary, #1e293b);
 }
 
 .col-dni {
     text-align: right;
-    color: #333;
+    color: var(--text-secondary, #475569);
     font-size: 0.9rem;
 }
 
-
 .asistencia-footer {
-
     padding-top: 5px;
     text-align: center;
 }
 
-.entrenador-check {
-    font-weight: 500;
-    color: #333;
-    ;
-}
-
-    .entrenador-check.asistio-previo {
-        background: #c8e6c9;
-        
-        font-weight: 600;
-        padding: 6px 10px;
-        border-radius: 6px;
-        
+@media (max-width: 768px) {
+    #classesTable th,
+    #classesTable td,
+    #miembrosTable th,
+    #miembrosTable td {
+        padding: 8px 10px;
+        font-size: 0.85rem;
     }
 
-        .entrenador-check.asistio-previo input {
-            cursor: not-allowed;
-            accent-color: #2ecc71;
-        }
+    .modal-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .modal-content h3 {
+        font-size: 1.2rem;
+    }
+}

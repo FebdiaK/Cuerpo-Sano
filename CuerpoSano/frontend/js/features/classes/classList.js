@@ -1,12 +1,16 @@
 // classList.js
 import { ClassAPI } from "../../api/classes.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadClasses();
     setupModals();
 });
-
-let classIdToDelete = null;
 
 // ---------- Cargar listado de clases ----------
 async function loadClasses() {
@@ -17,7 +21,7 @@ async function loadClasses() {
         const classes = await ClassAPI.getAll();
 
         if (!classes || classes.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="8">No hay clases registradas.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center;">No hay clases registradas.</td></tr>`;
             return;
         }
 
@@ -45,9 +49,18 @@ async function loadClasses() {
                 <td>${c.cupo}</td>
                 <td>
                     <div class="action-buttons">
-                        <button class="btn-ver-miembros" data-id="${c.id}" style="background-color:#1976d2; color:white;">👥 Inscriptos</button>
-                        <button class="btn-asistencia" data-id="${c.id}" style="background-color:#1976d2; color:white;">📋 Asistencia</button>
-                        <button class="btn-delete" data-id="${c.id}" style="background-color:#d32f2f; color:white;"> Eliminar</button>
+                        <button type="button" class="btn-ver-miembros" data-id="${c.id}">
+                            <i data-lucide="users" class="icon-inline"></i>
+                            <span>Inscriptos</span>
+                        </button>
+                        <button type="button" class="btn-asistencia" data-id="${c.id}">
+                            <i data-lucide="clipboard-check" class="icon-inline"></i>
+                            <span>Asistencia</span>
+                        </button>
+                        <button type="button" class="btn-delete" data-id="${c.id}">
+                            <i data-lucide="trash-2" class="icon-inline"></i>
+                            <span>Eliminar</span>
+                        </button>
                     </div>
                 </td>
             `;
@@ -55,10 +68,11 @@ async function loadClasses() {
             tableBody.appendChild(row);
         });
 
-        // Asignar eventos
-        document.querySelectorAll(".btn-delete").forEach(btn => {
+        refreshIcons(tableBody);
+
+        document.querySelectorAll("#classesTable .btn-delete").forEach(btn => {
             btn.addEventListener("click", e => {
-                const id = e.target.dataset.id;
+                const id = e.currentTarget.dataset.id;
                 showConfirmDelete(
                     "¿Seguro que deseas eliminar esta clase? Esta acción no se puede deshacer.",
                     async () => await eliminarClase(id)
@@ -66,20 +80,19 @@ async function loadClasses() {
             });
         });
 
-        document.querySelectorAll(".btn-ver-miembros").forEach(btn => {
+        document.querySelectorAll("#classesTable .btn-ver-miembros").forEach(btn => {
             btn.addEventListener("click", async e => {
-                const classId = e.target.dataset.id;
+                const classId = e.currentTarget.dataset.id;
                 await showMiembrosModal(classId);
             });
         });
 
-        document.addEventListener("click", async (e) => {
-            if (e.target.classList.contains("btn-asistencia")) {
-                const claseId = e.target.dataset.id;
+        document.querySelectorAll("#classesTable .btn-asistencia").forEach(btn => {
+            btn.addEventListener("click", async e => {
+                const claseId = e.currentTarget.dataset.id;
                 await abrirModalAsistencia(claseId);
-            }
+            });
         });
-
     } catch (err) {
         console.error(err);
         showError("Error al cargar las clases: " + err.message);
@@ -91,7 +104,7 @@ async function eliminarClase(classId) {
     try {
         await ClassAPI.delete(classId);
         showSuccess("Clase eliminada correctamente.");
-        loadClasses();
+        await loadClasses();
     } catch (err) {
         console.error(err);
         showError("No se pudo eliminar la clase: " + err.message);
@@ -143,7 +156,6 @@ async function showMiembrosModal(classId) {
 
         html += `</tbody></table></div>`;
         miembrosModalBody.innerHTML = html;
-
     } catch (err) {
         console.error(err);
         showError("Error al obtener los miembros: " + err.message);
@@ -153,7 +165,6 @@ async function showMiembrosModal(classId) {
 // ---------- Modal de asistencia ----------
 async function abrirModalAsistencia(claseId) {
     try {
-        // Traemos datos de la clase y sus miembros
         const clase = await ClassAPI.getById(claseId);
         const miembros = await ClassAPI.getMiembros(claseId);
 
@@ -162,7 +173,6 @@ async function abrirModalAsistencia(claseId) {
             return;
         }
 
-        // Traemos asistencias previas (si existen)
         let asistenciasPrevias = null;
         try {
             asistenciasPrevias = await ClassAPI.getAsistencias(claseId);
@@ -170,7 +180,6 @@ async function abrirModalAsistencia(claseId) {
             console.warn("No se encontraron asistencias previas o hubo un error al obtenerlas.");
         }
 
-        // Mapeamos asistencias previas por miembroId para marcar los checkboxes
         const asistenciaMap = new Map();
         if (asistenciasPrevias && asistenciasPrevias.miembros) {
             asistenciasPrevias.miembros.forEach(a => {
@@ -178,10 +187,8 @@ async function abrirModalAsistencia(claseId) {
             });
         }
 
-        const entrenadorAsistioPrevio =
-            asistenciasPrevias?.entrenador?.asistio || false;
+        const entrenadorAsistioPrevio = asistenciasPrevias?.entrenador?.asistio || false;
 
-        // ====== HTML del modal ======
         const html = `
             <div class="asistencia-card">
                 <div class="asistencia-header">
@@ -196,13 +203,13 @@ async function abrirModalAsistencia(claseId) {
                         <div class="col-dni">DNI</div>
                     </div>
 
-                     ${miembros.map(m => {
-                         const asistioPrevio = asistenciaMap.get(m.id);
-                         const checked = asistioPrevio ? "checked" : "";
-                         const disabled = asistioPrevio ? "disabled" : "";
-                         const itemClass = asistioPrevio ? "miembro-item asistio-previo" : "miembro-item";
+                    ${miembros.map(m => {
+                        const asistioPrevio = asistenciaMap.get(m.id);
+                        const checked = asistioPrevio ? "checked" : "";
+                        const disabled = asistioPrevio ? "disabled" : "";
+                        const itemClass = asistioPrevio ? "miembro-item asistio-previo" : "miembro-item";
 
-                         return `
+                        return `
                             <div class="${itemClass}">
                                 <div class="col-check">
                                     <input type="checkbox" class="check-miembro" data-id="${m.id}" ${checked} ${disabled}>
@@ -211,51 +218,57 @@ async function abrirModalAsistencia(claseId) {
                                 <div class="col-dni">${m.dni}</div>
                             </div>
                         `;
-                     }).join("")}
+                    }).join("")}
                 </div>
 
-               <div class="asistencia-footer">
-                  <label class="entrenador-check ${entrenadorAsistioPrevio ? "asistio-previo" : ""}">
-                    <input 
-                      type="checkbox" 
-                      id="entrenadorAsistio" 
-                      ${entrenadorAsistioPrevio ? "checked disabled" : ""}
-                    >
-                    Entrenador asistió
-                  </label>
+                <div class="asistencia-footer">
+                    <label class="entrenador-check ${entrenadorAsistioPrevio ? "asistio-previo" : ""}">
+                        <input
+                            type="checkbox"
+                            id="entrenadorAsistio"
+                            ${entrenadorAsistioPrevio ? "checked disabled" : ""}
+                        >
+                        Entrenador asistió
+                    </label>
                 </div>
             </div>
         `;
 
-        // ====== Modal principal ======
         Swal.fire({
             title: "Tomar asistencia",
             html: html,
-            background: "#f9fafb",
-            color: "#333",
+            background: "#f8fafc",
+            color: "#1e293b",
             width: 700,
             showCancelButton: true,
             confirmButtonText: "Guardar",
             cancelButtonText: "Cancelar",
             confirmButtonColor: "#1976d2",
-            cancelButtonColor: "#9e9e9e",
+            cancelButtonColor: "#94a3b8",
+            didOpen: (popup) => {
+                const titleEl = popup.querySelector(".swal2-title");
+                if (titleEl && !titleEl.querySelector("[data-lucide]")) {
+                    titleEl.insertAdjacentHTML(
+                        "afterbegin",
+                        `<i data-lucide="clipboard-check" class="icon-inline" style="margin-right:8px;vertical-align:middle;"></i>`
+                    );
+                    refreshIcons(titleEl);
+                }
+            },
             preConfirm: async () => {
                 const checks = document.querySelectorAll(".check-miembro");
                 const entrenadorCheck = document.getElementById("entrenadorAsistio");
 
-                // Recolectar asistencias
                 const asistencias = Array.from(checks).map(chk => ({
                     miembroId: chk.dataset.id,
                     asistio: chk.checked
                 }));
 
-                // 🔹 Confirmación adicional antes de enviar
                 return new Promise((resolve) => {
                     showConfirm(
                         "¿Deseás guardar la asistencia con los datos seleccionados? Se sobrescribirán los registros previos.",
                         async () => {
                             try {
-                                // Guardar asistencias de miembros
                                 for (const a of asistencias) {
                                     await ClassAPI.registrarAsistenciaMiembro(
                                         claseId,
@@ -264,7 +277,6 @@ async function abrirModalAsistencia(claseId) {
                                     );
                                 }
 
-                                // Guardar asistencia del entrenador
                                 if (clase.entrenadorId) {
                                     await ClassAPI.registrarAsistenciaEntrenador(
                                         claseId,
@@ -273,10 +285,9 @@ async function abrirModalAsistencia(claseId) {
                                     );
                                 }
 
-                                // Registrar inasistencias faltantes
                                 await ClassAPI.registrarInasistenciasPendientes(claseId);
 
-                                showSuccess("✅ Asistencia registrada y actualizada correctamente.");
+                                showSuccess("Asistencia registrada y actualizada correctamente.");
                                 resolve(true);
                             } catch (err) {
                                 console.error(err);
@@ -298,7 +309,6 @@ async function abrirModalAsistencia(claseId) {
         showError("No se pudo registrar la asistencia: " + err.message);
     }
 }
-
 
 // ---------- Setup básico ----------
 function setupModals() {

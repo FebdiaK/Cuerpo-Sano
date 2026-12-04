@@ -2,24 +2,40 @@
 //   auth.js — CuerpoSano System
 // ===============================
 
-// ✅ Verificación de sesión
+function refreshAuthIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
+function updateRoleBadge(userRole) {
+    const roleEl = document.getElementById("userRole");
+    if (!roleEl) return;
+
+    const labelSpan = roleEl.querySelector("span");
+    if (labelSpan) {
+        labelSpan.textContent = userRole;
+    } else {
+        roleEl.innerHTML = `<i data-lucide="user" class="icon-inline"></i><span>${userRole}</span>`;
+    }
+    refreshAuthIcons(roleEl);
+}
+
+// Verificación de sesión
 (function () {
     const userRole = localStorage.getItem("userRole");
 
     if (!userRole) {
-        // Si no hay sesión, redirigir directamente
         window.location.replace("login.html");
     } else {
-        // Si hay sesión, mostrar contenido al cargar
         document.addEventListener("DOMContentLoaded", () => {
             document.body.style.display = "flex";
-            const roleEl = document.getElementById("userRole");
-            if (roleEl) roleEl.textContent = `👤 ${userRole}`;
+            updateRoleBadge(userRole);
         });
     }
 })();
 
-// ✅ Cargar SweetAlert2 dinámicamente (no hace falta tocar cada HTML)
+// Cargar SweetAlert2 dinámicamente
 (function loadSweetAlert() {
     const existing = document.querySelector('script[src*="sweetalert2"]');
     if (!existing) {
@@ -30,11 +46,8 @@
     }
 })();
 
+// ==== Funciones globales de alerta con SweetAlert2 ====
 
-
-// ✅ ==== Funciones globales de alerta con SweetAlert2 ====
-
-// ℹ️ Avisos informativos o advertencias suaves
 window.showAlert = (msg, icon = "info", title = "Aviso") => {
     Swal.fire({
         title: title,
@@ -42,8 +55,8 @@ window.showAlert = (msg, icon = "info", title = "Aviso") => {
         icon: icon,
         confirmButtonText: "Aceptar",
         confirmButtonColor: "#1976d2",
-        background: "#f9fafb",
-        color: "#333",
+        background: "#f8fafc",
+        color: "#1e293b",
     });
 };
 
@@ -52,18 +65,16 @@ window.showCloseSession = (msg, icon = "info", title = "Aviso") => {
         title: title,
         text: msg,
         icon: icon,
-        background: "#f9fafb",
-        color: "#333",
-        showConfirmButton: false, // ❌ No mostrar ningún botón
-        timer: 2000,              // ⏱ Opcional: se cierra sola en 2 segundos
-        timerProgressBar: true,     // Barra de progreso si querés
-        allowOutsideClick: false, // ❌ No se cierra al hacer click fuera
-        allowEscapeKey: false     // ❌ No se cierra al presionar Esc
-
+        background: "#f8fafc",
+        color: "#1e293b",
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
     });
 };
 
-// ⚠️ Confirmaciones con callback
 window.showConfirm = (msg, onConfirm, title = "¿Estás seguro?") => {
     Swal.fire({
         title: title,
@@ -73,9 +84,9 @@ window.showConfirm = (msg, onConfirm, title = "¿Estás seguro?") => {
         confirmButtonText: "Confirmar",
         cancelButtonText: "Cancelar",
         confirmButtonColor: "#1976d2",
-        cancelButtonColor: "#9e9e9e",
-        background: "#f9fafb",
-        color: "#333",
+        cancelButtonColor: "#94a3b8",
+        background: "#f8fafc",
+        color: "#1e293b",
     }).then((result) => {
         if (result.isConfirmed && typeof onConfirm === "function") {
             onConfirm();
@@ -83,8 +94,7 @@ window.showConfirm = (msg, onConfirm, title = "¿Estás seguro?") => {
     });
 };
 
-// ⚠️ Confirmaciones con callback
-window.showConfirmDelete = (msg, onConfirm, title = "⚠️ Atención") => {
+window.showConfirmDelete = (msg, onConfirm, title = "Atención") => {
     Swal.fire({
         title: title,
         text: msg,
@@ -93,9 +103,9 @@ window.showConfirmDelete = (msg, onConfirm, title = "⚠️ Atención") => {
         confirmButtonText: "Sí, eliminar",
         cancelButtonText: "Cancelar",
         confirmButtonColor: "#d32f2f",
-        cancelButtonColor: "#9e9e9e",
-        background: "#f9fafb",
-        color: "#333",
+        cancelButtonColor: "#94a3b8",
+        background: "#f8fafc",
+        color: "#1e293b",
     }).then((result) => {
         if (result.isConfirmed && typeof onConfirm === "function") {
             onConfirm();
@@ -103,29 +113,27 @@ window.showConfirmDelete = (msg, onConfirm, title = "⚠️ Atención") => {
     });
 };
 
-// ❌ Errores importantes
-window.showError = (msg, title = "⚠️ Error") => {
+window.showError = (msg, title = "Error") => {
     Swal.fire({
         title: title,
         text: msg,
         icon: "error",
         confirmButtonText: "Entendido",
         confirmButtonColor: "#d32f2f",
-        background: "#fff5f5",
-        color: "#333",
+        background: "#fef2f2",
+        color: "#1e293b",
     });
 };
 
-// ✅ Éxitos o acciones completadas
-window.showSuccess = (msg, title = "✅ Éxito") => {
+window.showSuccess = (msg, title = "Éxito") => {
     Swal.fire({
         title: title,
         text: msg,
         icon: "success",
         confirmButtonText: "Genial",
-        confirmButtonColor: "#2e7d32",
-        background: "#f0fff4",
-        color: "#333",
+        confirmButtonColor: "#16a34a",
+        background: "#f0fdf4",
+        color: "#1e293b",
         timer: 4500,
         timerProgressBar: true,
     });

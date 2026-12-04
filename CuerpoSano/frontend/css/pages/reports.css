@@ -1,147 +1,146 @@
-/* ===== Contenedor principal ===== */
-main {
+/* ===== Contenedor interno junto al sidebar ===== */
+.reports-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px;
-    background-color: #f6f7fb;
 }
 
-/* ===== Secci髇 del listado ===== */
+/* ===== Secci贸n del listado ===== */
 .list-section {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(15, 23, 42, 0.06));
     padding: 25px 35px;
     width: 100%;
     max-width: 1000px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
-    .list-section h2 {
-        color: #1976d2;
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 1.8rem;
-    }
+.list-section h2 {
+    color: var(--primary, #1976d2);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
 
-/* ===== Bot髇 de impresi髇 ===== */
+/* ===== Bot贸n de impresi贸n ===== */
 .btn-print {
-    display: flex;
-    margin: 0 20px 10px 0px;
-    background-color: #007bff;
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 10px 0;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
     border: none;
     padding: 10px 18px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm, 8px);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.25s ease;
 }
 
-    .btn-print:hover {
-        background-color: #0056b3;
-    }
+.btn-print:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
 
 /* ===== Tabla ===== */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
-/* Ambas tablas comparten estilos */
+
 #incomeTable,
 #attendanceTable {
     width: 100%;
     border-collapse: collapse;
-    background-color: white;
+    background-color: var(--bg-surface, #ffffff);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     min-width: 750px;
 }
 
-    #incomeTable th, #incomeTable td,
-    #attendanceTable th, #attendanceTable td {
-        padding: 12px 16px;
-        border-bottom: 1px solid #eee;
-        text-align: left;
-    }
+#incomeTable th,
+#incomeTable td,
+#attendanceTable th,
+#attendanceTable td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
 
-    #incomeTable th, #attendanceTable th {
-        background-color: #1976d2;
-        color: white;
-        font-weight: 600;
-    }
+#incomeTable th,
+#attendanceTable th {
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    font-weight: 600;
+}
 
-    #incomeTable tr:hover, #attendanceTable tr:hover {
-        background-color: #f4f6f8;
-    }
+#incomeTable tr:hover,
+#attendanceTable tr:hover {
+    background-color: #f1f5f9;
+}
+
 /* ===== Filtros ===== */
 .filters {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 10px;
-    margin: 0 0px 10px 20px;
+    margin: 0 0 10px 0;
     font-size: 1rem;
 }
 
-    .filters label {
-        font-weight: 500;
-        color: #333;
-    }
+.filters label {
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+}
 
 #monthSelect {
     padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
     font-size: 0.95rem;
+    font-family: inherit;
+    background-color: var(--bg-surface, #ffffff);
+    color: var(--text-primary, #1e293b);
     cursor: pointer;
-    transition: border-color 0.3s;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-    #monthSelect:focus {
-        border-color: #1976d2;
-        outline: none;
-    }
+#monthSelect:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
 
 /* ===== Total Recaudado ===== */
 .total-container {
-    background-color: #e3f2fd;
-    border: 1px solid #bbdefb;
-    border-radius: 8px;
+    background-color: var(--accent-sky-light, #e0f2fe);
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-sm, 8px);
     padding: 15px 25px;
     text-align: center;
     font-size: 1.2rem;
     font-weight: 500;
-    color: #333;
-    margin-bottom: 25px;
+    color: var(--text-primary, #1e293b);
+    margin-bottom: 24px;
 }
 
-    .total-container strong {
-        color: #1976d2;
-    }
+.total-container strong {
+    color: var(--primary, #1976d2);
+}
 
-/* ===== Bot髇 Volver ===== */
+/* ===== Bot贸n Volver ===== */
 .back-container {
-
     text-align: center;
+    margin-bottom: 24px;
 }
-
-.btn-back {
-    display: inline-block;
-    background-color: #1976d2;
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: background-color 0.3s;
-}
-
-    .btn-back:hover {
-        background-color: #1259a7;
-    }
 
 /* ===== Responsivo ===== */
 @media (max-width: 768px) {
@@ -149,14 +148,23 @@ main {
         padding: 20px;
     }
 
-    #incomeTable th, #incomeTable td,
-    #attendanceTable th, #attendanceTable td {
+    #incomeTable th,
+    #incomeTable td,
+    #attendanceTable th,
+    #attendanceTable td {
         padding: 8px 10px;
         font-size: 0.9rem;
     }
 
     .filters {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .income-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
     }
 
     .total-container {
@@ -170,15 +178,15 @@ main {
         font-size: 1.4rem;
     }
 
-    .btn-print, .btn-back {
+    .btn-print,
+    .btn-back {
         width: 100%;
         font-size: 0.9rem;
     }
 }
 
-/* ===== Estilos espec韋icos para impresi髇 ===== */
+/* ===== Estilos espec铆ficos para impresi贸n ===== */
 @media print {
-    /* Ocultar todo excepto el listado */
     body * {
         visibility: hidden;
     }
@@ -186,7 +194,8 @@ main {
     .btn-print,
     .back-container,
     .footer,
-    header {
+    header,
+    .sidebar {
         display: none !important;
     }
 
@@ -206,17 +215,15 @@ main {
         overflow: visible !important;
     }
 
-    /* Asegurar que el contenedor de tabla no limite el ancho */
     .table-wrapper {
         overflow: visible !important;
         width: 100% !important;
         display: block;
     }
 
-    /* Ajustes de tabla para impresi髇 */
     .list-section table {
         width: 100% !important;
-        table-layout: fixed !important; /* evita que el contenido fuerce el ancho */
+        table-layout: fixed !important;
         border-collapse: collapse;
         border-spacing: 0;
         word-wrap: break-word;
@@ -231,36 +238,28 @@ main {
         word-break: break-word;
     }
 
-
-    /* Evitar recortes o divisiones de filas */
     .list-section table,
     .list-section tr,
     .list-section td {
         page-break-inside: avoid;
     }
 
-    /* Mantener los colores */
     .list-section {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
-    /* Control de p醙ina */
     @page {
         size: A4 portrait;
         margin: 0;
     }
 }
 
-/* Mostrar s髄o al imprimir */
 .print-only {
     display: none;
     font-weight: 500;
-    color: #333;
-    margin-top: 10px;
-    margin-left: 20px;
-    margin-right: 20px;
-    margin-bottom: 10px;
+    color: var(--text-primary, #1e293b);
+    margin: 10px 20px;
     text-align: center;
 }
 
@@ -275,10 +274,11 @@ main {
     }
 }
 
-
 .income-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%; /* Ocupa todo el ancho disponible */
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
 }

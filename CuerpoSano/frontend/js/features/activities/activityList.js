@@ -1,10 +1,15 @@
 // activityList.js
 import { ActivityAPI } from "../../api/activities.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadActivities();
 });
-
 
 async function loadActivities() {
     const tableBody = document.querySelector("#activitiesTable tbody");
@@ -21,41 +26,57 @@ async function loadActivities() {
         activities.forEach(activity => {
             const row = document.createElement("tr");
 
+            const estadoBadge = activity.activa
+                ? `<span style="display:inline-flex;align-items:center;gap:5px;color:#15803d;font-weight:600;background:#f0fdf4;border:1px solid #bbf7d0;padding:3px 8px;border-radius:6px;">
+                       <i data-lucide="check-circle" class="icon-inline" style="width:15px;height:15px;"></i>
+                       <span>Activa</span>
+                   </span>`
+                : `<span style="display:inline-flex;align-items:center;gap:5px;color:#b91c1c;font-weight:600;background:#fef2f2;border:1px solid #fecaca;padding:3px 8px;border-radius:6px;">
+                       <i data-lucide="x-circle" class="icon-inline" style="width:15px;height:15px;"></i>
+                       <span>Inactiva</span>
+                   </span>`;
+
             row.innerHTML = `
                 <td>${activity.id}</td>
                 <td>${activity.nombre}</td>
-                <td>${activity.activa ? "✅ Activa" : "❌ Inactiva"}</td>
+                <td>${estadoBadge}</td>
                 <td>
-                    <button class="btn-view-classes" data-id="${activity.id}">Ver Clases</button>
-                    <button class="btn-delete-activity" data-id="${activity.id}" 
-                        style="padding:8px 15px; background-color:#d32f2f; color:white; border:none; border-radius:6px;">
-                        Eliminar
-                    </button>
+                    <div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+                        <button type="button" class="btn-edit btn-view-classes" data-id="${activity.id}" style="padding:7px 12px;font-size:0.88rem;">
+                            <i data-lucide="calendar" class="icon-inline"></i>
+                            <span>Ver Clases</span>
+                        </button>
+                        <button type="button" class="btn-delete-activity" data-id="${activity.id}"
+                            style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-size:0.88rem;background-color:#d32f2f;color:white;border:none;border-radius:6px;cursor:pointer;">
+                            <i data-lucide="trash-2" class="icon-inline"></i>
+                            <span>Eliminar</span>
+                        </button>
+                    </div>
                 </td>
             `;
 
             tableBody.appendChild(row);
         });
 
-        // Eventos botones Ver Clases
-        document.querySelectorAll(".btn-view-classes").forEach(btn => {
+        refreshIcons(tableBody);
+
+        document.querySelectorAll("#activitiesTable .btn-view-classes").forEach(btn => {
             btn.addEventListener("click", async (e) => {
-                const activityId = e.target.dataset.id;
+                const activityId = e.currentTarget.dataset.id;
                 await showClassesModal(activityId);
             });
         });
 
-        // Eventos botones Eliminar (SweetAlert)
-        document.querySelectorAll(".btn-delete-activity").forEach(btn => {
+        document.querySelectorAll("#activitiesTable .btn-delete-activity").forEach(btn => {
             btn.addEventListener("click", (e) => {
-                const id = e.target.dataset.id;
+                const id = e.currentTarget.dataset.id;
                 showConfirmDelete(
                     "¿Seguro que deseas eliminar esta actividad? Esta acción no se puede deshacer.",
                     async () => {
                         try {
                             await ActivityAPI.delete(id);
-                            showSuccess("Actividad eliminada correctamente ✅");
-                            loadActivities();
+                            showSuccess("Actividad eliminada correctamente.");
+                            await loadActivities();
                         } catch (err) {
                             console.error(err);
                             showError("Error al eliminar la actividad: " + err.message);
@@ -64,11 +85,19 @@ async function loadActivities() {
                 );
             });
         });
-
     } catch (err) {
         console.error(err);
         showError("Error al cargar las actividades: " + err.message);
-        tableBody.innerHTML = `<tr><td colspan="4" style="color:red;">❌ Error al cargar actividades.</td></tr>`;
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="4" style="color:#b91c1c;font-weight:500;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;">
+                        <i data-lucide="alert-triangle" class="icon-inline"></i>
+                        <span>Error al cargar actividades.</span>
+                    </span>
+                </td>
+            </tr>`;
+        refreshIcons(tableBody);
     }
 }
 
@@ -130,16 +159,24 @@ async function showClassesModal(activityId) {
             title: `Clases de ${activity.nombre}`,
             html: `<div class="custom-modal-scroll">${html}</div>`,
             width: "90%",
-            background: "#f9fafb",
-            color: "#333",
+            background: "#f8fafc",
+            color: "#1e293b",
             confirmButtonText: "Cerrar",
             confirmButtonColor: "#1976d2",
             customClass: {
                 popup: 'custom-swal-popup',
             },
+            didOpen: (popup) => {
+                const titleEl = popup.querySelector(".swal2-title");
+                if (titleEl && !titleEl.querySelector("[data-lucide]")) {
+                    titleEl.insertAdjacentHTML(
+                        "afterbegin",
+                        `<i data-lucide="calendar" class="icon-inline" style="margin-right:8px;vertical-align:middle;"></i>`
+                    );
+                    refreshIcons(titleEl);
+                }
+            }
         });
-
-
     } catch (err) {
         console.error(err);
         showError("Error al obtener las clases: " + err.message);

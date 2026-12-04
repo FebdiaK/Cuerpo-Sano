@@ -1,117 +1,189 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Registrar Clase</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/base/style.css" />
-    <link rel="stylesheet" href="../css/pages/classes.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Registrar Clase</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/classes.css" />
 </head>
 <body>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
 
-    <!-- Header unificado -->
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html" class="active" aria-current="page">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="main-content register-class-content">
+      <section class="form-section">
+        <h2>Registrar Nueva Clase</h2>
+
+        <form id="classForm">
+          <fieldset>
+            <legend>Datos de la clase</legend>
+
+            <label for="nombre">Nombre de la Clase:</label>
+            <input type="text"
+                   name="nombre"
+                   id="nombre"
+                   placeholder="Ej: Spinning, CrossFit, Zumba..."
+                   required
+                   pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s]+"
+                   title="Solo letras, números y espacios">
+
+            <label for="horaInicio">Hora de Inicio:</label>
+            <input type="time"
+                   name="horaInicio"
+                   id="horaInicio"
+                   required
+                   min="07:00"
+                   max="21:00"
+                   step="1800"
+                   title="Seleccione entre 07:00 y 21:00">
+
+            <label for="horaFin">Hora de Fin:</label>
+            <input type="time"
+                   name="horaFin"
+                   id="horaFin"
+                   required
+                   min="07:00"
+                   max="21:00"
+                   step="1800"
+                   title="Seleccione entre 07:00 y 21:00">
+
+            <label for="fecha">Fecha de la Clase:</label>
+            <input type="date"
+                   name="fecha"
+                   id="fecha"
+                   required>
+
+            <label for="cupo">Cupo Máximo:</label>
+            <input type="number"
+                   name="cupo"
+                   id="cupo"
+                   placeholder="1 - 20"
+                   min="1"
+                   max="20"
+                   required>
+
+            <label for="actividadSelect">Actividad:</label>
+            <select name="actividadId" id="actividadSelect" required>
+              <option value="">Seleccione una actividad...</option>
+            </select>
+
+            <label for="entrenadorSelect">Entrenador:</label>
+            <select name="entrenadorId" id="entrenadorSelect" required>
+              <option value="">Seleccione un entrenador...</option>
+            </select>
+          </fieldset>
+
+          <button type="submit">Registrar Clase</button>
+          <div id="classFormResult"></div>
+        </form>
+      </section>
+
+      <div class="back-container">
+        <a href="./classes.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
         </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main>
-        <section class="form-section">
-            <h2>Registrar Nueva Clase</h2>
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
-            <form id="classForm">
-                <fieldset>
-                    <legend>Datos de la clase</legend>
-                    <label>Nombre de la Clase:</label>
-                    <input type="text"
-                           name="nombre"
-                           id="nombre"
-                           placeholder="Ej: Spinning, CrossFit, Zumba..."
-                           required
-                           pattern="[A-Za-z0-9ÁÉÍÓÚáéíóúÑñ\s]+"
-                           title="Solo letras, números y espacios">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/features/classes/classRegistration.js"></script>
+  <script>
+    lucide.createIcons();
 
-                    <label>Hora de Inicio:</label>
-                    <input type="time"
-                           name="horaInicio"
-                           id="horaInicio"
-                           required
-                           min="07:00"
-                           max="21:00"
-                           step="1800"
-                           title="Seleccione entre 07:00 y 21:00">
-
-                    <label>Hora de Fin:</label>
-                    <input type="time"
-                           name="horaFin"
-                           id="horaFin"
-                           required
-                           min="07:00"
-                           max="21:00"
-                           step="1800"
-                           title="Seleccione entre 07:00 y 21:00">
-
-                    <label>Fecha de la Clase:</label>
-                    <input type="date"
-                           name="fecha"
-                           id="fecha"
-                           required>
-
-                    <label>Cupo Máximo:</label>
-                    <input type="number"
-                           name="cupo"
-                           id="cupo"
-                           placeholder="1 - 20"
-                           min="1"
-                           max="20"
-                           required>
-
-                    <label>Actividad:</label>
-                    <select name="actividadId" id="actividadSelect" required>
-                        <option value="">Seleccione una actividad...</option>
-                    </select>
-
-                    <label>Entrenador:</label>
-                    <select name="entrenadorId" id="entrenadorSelect" required>
-                        <option value="">Seleccione un entrenador...</option>
-                    </select>
-                </fieldset>
-
-                <button type="submit">Registrar Clase</button>
-                <div id="classFormResult"></div>
-            </form>
-        </section>
-
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./classes.html" class="btn-back">⬅️ Volver atrás</a>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
-
-    <script type="module" src="../js/features/classes/classRegistration.js"></script>
-    <script>
-       
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-          localStorage.removeItem('userRole');
-            showCloseSession('Sesión cerrada correctamente');
-            setTimeout(() => window.location.href = 'login.html', 2000);
-        });
-    </script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

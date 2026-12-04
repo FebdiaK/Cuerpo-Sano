@@ -1,5 +1,11 @@
 import { MembershipsAPI } from "../../api/memberships.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     await loadMembershipList();
 });
@@ -29,42 +35,46 @@ export async function loadMembershipList() {
                 <td>${m.dni || "-"}</td>
                 <td>${m.tipo || "-"}</td>
                 <td>$${m.costo?.toFixed(2) || "-"}</td>
-                <td>${m.fechaEmision ? new Date(m.fechaEmision).toLocaleDateString() : "-"}</td>
-                <td>${m.fechaVencimiento ? new Date(m.fechaVencimiento).toLocaleDateString() : "-"}</td>
-                <td>${m.fechaPausaInicio ? new Date(m.fechaPausaInicio).toLocaleDateString() : "-"}</td>
-                <td>${m.fechaPausaFin ? new Date(m.fechaPausaFin).toLocaleDateString() : "-"}</td>
+                <td>${m.fechaEmision ? new Date(m.fechaEmision).toLocaleDateString("es-AR") : "-"}</td>
+                <td>${m.fechaVencimiento ? new Date(m.fechaVencimiento).toLocaleDateString("es-AR") : "-"}</td>
+                <td>${m.fechaPausaInicio ? new Date(m.fechaPausaInicio).toLocaleDateString("es-AR") : "-"}</td>
+                <td>${m.fechaPausaFin ? new Date(m.fechaPausaFin).toLocaleDateString("es-AR") : "-"}</td>
                 <td>
-                    <button class="btn-delete" data-id="${m.id}">Eliminar</button>
+                    <button type="button" class="btn-delete" data-id="${m.id}">
+                        <i data-lucide="trash-2" class="icon-inline"></i>
+                        <span>Eliminar</span>
+                    </button>
                 </td>
             `;
             tbody.appendChild(row);
         });
 
-        // Event listeners para eliminar
-        document.querySelectorAll(".btn-delete").forEach((btn) => {
+        refreshIcons(tbody);
+
+        document.querySelectorAll("#membershipsTable .btn-delete").forEach((btn) => {
             btn.addEventListener("click", async (e) => {
-                const id = e.target.dataset.id;
+                const id = e.currentTarget.dataset.id;
                 showConfirmDelete(
                     "¿Seguro que deseas eliminar esta membresía? Esta acción no se puede deshacer.",
                     async () => {
                         await deleteMembership(id);
-                        await loadMembershipList(); // refresca lista
+                        await loadMembershipList();
                     }
                 );
             });
         });
-
     } catch (err) {
         console.error(err);
-        messageBox.textContent = "❌ Error al cargar membresías.";
+        messageBox.textContent = "";
+        showError("Error al cargar membresías.");
     }
 }
 
 async function deleteMembership(id) {
     try {
         await MembershipsAPI.delete(id);
-        showSuccess("Membresia eliminada correctamente.");
+        showSuccess("Membresía eliminada correctamente.");
     } catch (error) {
-        showError("Error al eliminar membresia: " + error.message);
+        showError("Error al eliminar membresía: " + error.message);
     }
 }

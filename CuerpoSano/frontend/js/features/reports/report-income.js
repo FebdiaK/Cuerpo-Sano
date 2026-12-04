@@ -1,6 +1,12 @@
 import { PaymentAPI } from "../../api/payments.js";
 import { MembershipsAPI } from "../../api/memberships.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     const tableBody = document.querySelector("#incomeTable tbody");
     const totalEl = document.getElementById("totalIncome");
@@ -34,12 +40,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         updatePrintTotal(pagos);
     } catch (error) {
         console.error("Error al obtener los pagos:", error);
-        tableBody.innerHTML = `<tr><td colspan="6">⚠️ Error al cargar los datos.</td></tr>`;
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="color:#b91c1c;font-weight:500;">
+                    <span style="display:inline-flex;align-items:center;gap:6px;">
+                        <i data-lucide="alert-triangle" class="icon-inline"></i>
+                        <span>Error al cargar los datos.</span>
+                    </span>
+                </td>
+            </tr>`;
+        refreshIcons(tableBody);
     }
 
-    // ===========================
-    // 🔹 Funciones auxiliares
-    // ===========================
     function renderTable(data) {
         tableBody.innerHTML = "";
         if (!data.length) {
@@ -55,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <td>${p.membresiaNombre}</td>
                     <td>${p.metodoPago}</td>
                     <td>$${p.monto.toFixed(2)}</td>
-                    <td>${new Date(p.fechaPago).toLocaleDateString()}</td>
+                    <td>${new Date(p.fechaPago).toLocaleDateString("es-AR")}</td>
                 </tr>`;
             tableBody.insertAdjacentHTML("beforeend", row);
         });
@@ -67,7 +79,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         updatePrintTotal(data);
     }
 
-    // ===== Mostrar mes seleccionado al imprimir =====
     const monthNames = [
         "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
         "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
@@ -90,7 +101,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         printTotalDiv.textContent = `Total Recaudado: $ ${total.toFixed(2)}`;
     }
 
-    // 🔹 Filtro por mes
     if (monthSelect) {
         monthSelect.addEventListener("change", () => {
             const month = monthSelect.value;
@@ -104,6 +114,5 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // Inicializar al cargar
     updatePrintMonth();
 });

@@ -1,74 +1,153 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Listado de Membresías</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/base/style.css" />
-    <link rel="stylesheet" href="../css/pages/memberships.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Listado de Membresías</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/memberships.css" />
 </head>
 <body>
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
-        </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
 
-    <main class="main-content">
-        <section class="list-section">
-            <h2>Listado de membresías</h2>
-            <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
-            <p id="membershipsMessage"></p>
-            <div class="table-wrapper">
-                <table id="membershipsTable">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Titular</th>
-                            <th>DNI</th>
-                            <th>Tipo</th>
-                            <th>Costo Final</th>
-                            <th>Emision</th>
-                            <th>Vencimiento</th>
-                            <th>Inicio de Pausa</th>
-                            <th>Fin de Pausa</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </section>
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
 
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./memberships.html" class="btn-back">⬅️ Volver atrás</a>
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html" class="active" aria-current="page">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="main-content list-membership-content">
+      <section class="list-section">
+        <h2>Listado de membresías</h2>
+
+        <button type="button" class="btn-print" onclick="window.print()">
+          <i data-lucide="printer" class="icon-inline"></i>
+          <span>Imprimir</span>
+        </button>
+
+        <p id="membershipsMessage"></p>
+
+        <div class="table-wrapper">
+          <table id="membershipsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Titular</th>
+                <th>DNI</th>
+                <th>Tipo</th>
+                <th>Costo Final</th>
+                <th>Emision</th>
+                <th>Vencimiento</th>
+                <th>Inicio de Pausa</th>
+                <th>Fin de Pausa</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
-    </main>
+      </section>
 
+      <div class="back-container">
+        <a href="./memberships.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
-    <script type="module" src="../js/features/memberships/membershipList.js"></script>
-    <script>
-           
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
-            document.getElementById('logoutBtn').addEventListener('click', () => {
-                localStorage.removeItem('userRole');
-                showCloseSession('Sesión cerrada correctamente');
-                setTimeout(() => window.location.href = 'login.html', 2000);
-            });
-    </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/features/memberships/membershipList.js"></script>
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

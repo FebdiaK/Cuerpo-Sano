@@ -1,6 +1,12 @@
 // activityConsult.js
 import { ActivityAPI } from "../../api/activities.js";
 
+function refreshIcons(container = document) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({ root: container });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     setupActivityConsult();
 });
@@ -10,19 +16,11 @@ function setupActivityConsult() {
     const inputId = document.getElementById("activityId");
     const resultDiv = document.getElementById("activityData");
 
-    const modal = document.getElementById("editModal");
-    const form = document.getElementById("editActivityForm");
-    const inputNombre = document.getElementById("editNombre");
-    const selectActiva = document.getElementById("editActiva");
-    const btnCancel = document.getElementById("btnCancelEdit");
-
-    let currentActivity = null; // guardamos la actividad actual
-
+    let currentActivity = null;
 
     btnSearch.addEventListener("click", async () => {
         const id = parseInt(inputId.value.trim());
 
-        // Validación del ID
         if (isNaN(id) || id <= 0) {
             showAlert("Ingrese un ID válido.", "warning");
             return;
@@ -36,20 +34,22 @@ function setupActivityConsult() {
                 return;
             }
 
-            currentActivity = activity; // guardamos la actual
+            currentActivity = activity;
             renderActivity(activity);
-
         } catch (err) {
             console.error(err);
             showError("Error al consultar la actividad. Detalle: " + err.message);
         }
     });
-    // 🧩 Renderizar actividad en pantalla
+
     function renderActivity(activity) {
         let html = `
             <div class="activity-header">
                 <h3>Actividad: ${activity.nombre}</h3>
-                <button id="btnEditActivity" class="btn-edit">✏️ Editar</button>
+                <button id="btnEditActivity" type="button" class="btn-edit">
+                    <i data-lucide="pencil" class="icon-inline"></i>
+                    <span>Editar</span>
+                </button>
             </div>
             <p>Estado:
                 <span class="activity-status ${activity.activa ? "active" : "inactive"}">
@@ -96,7 +96,7 @@ function setupActivityConsult() {
                         <td>${horaInicio}</td>
                         <td>${horaFin}</td>
                         <td>${clase.cupo}</td>
-                        <td>${new Date(clase.fechaCreacion).toLocaleDateString()}</td>
+                        <td>${new Date(clase.fechaCreacion).toLocaleDateString("es-AR")}</td>
                         <td>${clase.entrenadorNombre}</td>
                         <td>${clase.inscriptosCount}</td>
                     </tr>
@@ -115,50 +115,69 @@ function setupActivityConsult() {
 
         resultDiv.innerHTML = html;
         resultDiv.classList.remove("hidden");
+        refreshIcons(resultDiv);
 
-        // ✏️ Abrir modal de edición dinámico con SweetAlert
         document.getElementById("btnEditActivity").addEventListener("click", () => {
             showEditModal(activity);
         });
     }
 
-    // 🧩 Modal dinámico con inputs para editar
     function showEditModal(activity) {
         Swal.fire({
-            title: "✏️ Editar actividad",
-            html: `<div class="swal-edit-container">
-                <div class="swal-field">
-                    <label for="swal-nombre">Nombre:</label>
-                    <input id="swal-nombre" class="swal2-input custom-swal-input" value="${activity.nombre}">
-                </div>
+            title: "Editar actividad",
+            html: `
+                <div class="swal-edit-container">
+                    <div class="swal-field">
+                        <label for="swal-nombre">Nombre:</label>
+                        <input id="swal-nombre" class="swal2-input custom-swal-input" value="${activity.nombre}">
+                    </div>
 
-                <div class="swal-field">
-                    <label for="swal-activa">Activa:</label>
-                    <select id="swal-activa" class="swal2-select custom-swal-select">
-                        <option value="true" ${activity.activa ? "selected" : ""}>Activa</option>
-                        <option value="false" ${!activity.activa ? "selected" : ""}>Inactiva</option>
-                    </select>
+                    <div class="swal-field">
+                        <label for="swal-activa">Activa:</label>
+                        <select id="swal-activa" class="swal2-select custom-swal-select">
+                            <option value="true" ${activity.activa ? "selected" : ""}>Activa</option>
+                            <option value="false" ${!activity.activa ? "selected" : ""}>Inactiva</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
             `,
             showCancelButton: true,
-            confirmButtonText: "💾 Guardar cambios",
+            confirmButtonText: "Guardar cambios",
             cancelButtonText: "Cancelar",
             confirmButtonColor: "#1976d2",
-            cancelButtonColor: "#9e9e9e",
+            cancelButtonColor: "#94a3b8",
             focusConfirm: false,
-            background: "#f9fafb",
-            color: "#333",
+            background: "#f8fafc",
+            color: "#1e293b",
             customClass: {
                 popup: "custom-swal-popup-edit",
                 title: "custom-swal-title"
+            },
+            didOpen: (popup) => {
+                const titleEl = popup.querySelector(".swal2-title");
+                if (titleEl && !titleEl.querySelector("[data-lucide]")) {
+                    titleEl.insertAdjacentHTML(
+                        "afterbegin",
+                        `<i data-lucide="pencil" class="icon-inline" style="margin-right:8px;vertical-align:middle;"></i>`
+                    );
+                    refreshIcons(titleEl);
+                }
+
+                const confirmBtn = popup.querySelector(".swal2-confirm");
+                if (confirmBtn && !confirmBtn.querySelector("[data-lucide]")) {
+                    confirmBtn.insertAdjacentHTML(
+                        "afterbegin",
+                        `<i data-lucide="save" class="icon-inline" style="margin-right:6px;"></i>`
+                    );
+                    refreshIcons(confirmBtn);
+                }
             },
             preConfirm: () => {
                 const nombre = document.getElementById("swal-nombre").value.trim();
                 const activa = document.getElementById("swal-activa").value === "true";
 
                 if (!nombre) {
-                    Swal.showValidationMessage("⚠️ El nombre no puede estar vacío");
+                    Swal.showValidationMessage("El nombre no puede estar vacío");
                     return false;
                 }
 
@@ -175,7 +194,7 @@ function setupActivityConsult() {
 
             try {
                 await ActivityAPI.update(activity.id, updatedData);
-                showSuccess("Actividad actualizada correctamente ✅");
+                showSuccess("Actividad actualizada correctamente.");
 
                 currentActivity = { ...activity, ...updatedData };
                 renderActivity(currentActivity);

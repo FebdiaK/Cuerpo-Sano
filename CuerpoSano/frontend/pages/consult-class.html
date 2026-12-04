@@ -1,109 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CuerpoSano | Consultar Clase</title>
-    <style>
-        body {
-            display: none;
-        }
-    </style>
-    <script src="../js/auth.js"></script>
-    <link rel="stylesheet" href="../css/base/style.css" />
-    <link rel="stylesheet" href="../css/pages/classes.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuerpoSano | Consultar Clase</title>
+  <style>
+    body {
+      display: none;
+    }
+  </style>
+  <script src="../js/auth.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base/style.css" />
+  <link rel="stylesheet" href="../css/pages/classes.css" />
 </head>
 <body>
-    <header class="main-header">
-        <a href="./index.html" class="logo-link">
-            <h1>🏋️‍♂️ CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+  <header class="main-header">
+    <a href="./index.html" class="logo-link">
+      <span class="brand-icon" aria-hidden="true">
+        <i data-lucide="dumbbell"></i>
+      </span>
+      <h1>CuerpoSano — Sistema de Gestión de Gimnasio</h1>
+    </a>
+
+    <nav class="user-nav">
+      <span id="userRole" class="role-badge">
+        <i data-lucide="user" class="icon-inline"></i>
+        <span>Empleado</span>
+      </span>
+      <button id="logoutBtn" type="button" class="btn-logout">
+        <i data-lucide="log-out" class="icon-inline"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <aside class="sidebar" aria-label="Menú principal">
+      <h2 class="sidebar-title">
+        <i data-lucide="clipboard-list" class="icon-inline"></i>
+        <span>Menú Principal</span>
+      </h2>
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i data-lucide="home" class="icon-inline"></i>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="./members.html">
+            <i data-lucide="users" class="icon-inline"></i>
+            <span>Gestión de Miembros</span>
+          </a>
+        </li>
+        <li>
+          <a href="./register-member.html">
+            <i data-lucide="user-plus" class="icon-inline"></i>
+            <span>Registro Rápido</span>
+          </a>
+        </li>
+        <li>
+          <a href="./memberships.html">
+            <i data-lucide="credit-card" class="icon-inline"></i>
+            <span>Gestión de Membresías</span>
+          </a>
+        </li>
+        <li>
+          <a href="./trainers.html">
+            <i data-lucide="dumbbell" class="icon-inline"></i>
+            <span>Entrenadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="./classAndActivity.html" class="active" aria-current="page">
+            <i data-lucide="calendar" class="icon-inline"></i>
+            <span>Clases y Actividades</span>
+          </a>
+        </li>
+        <li>
+          <a href="./reports.html">
+            <i data-lucide="trending-up" class="icon-inline"></i>
+            <span>Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="main-content consult-class-content">
+      <h2>Consultar Clase</h2>
+
+      <div class="search-section">
+        <label for="classId">Ingrese el ID de la clase:</label>
+        <input type="number" id="classId" placeholder="Ej: 101">
+        <button id="btnSearch" type="button">
+          <i data-lucide="search" class="icon-inline"></i>
+          <span>Buscar</span>
+        </button>
+      </div>
+
+      <div id="classData" class="class-data hidden"></div>
+
+      <div class="back-container">
+        <a href="./classes.html" class="btn-back">
+          <i data-lucide="arrow-left" class="icon-inline"></i>
+          <span>Volver atrás</span>
         </a>
-        <nav class="user-nav">
-            <span id="userRole">👤 Empleado</span>
-            <button id="logoutBtn">Cerrar Sesión</button>
-        </nav>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main class="main-content">
-        <h2>Consultar Clase</h2>
-        <div class="search-section">
-            <label for="classId">Ingrese el ID de la clase:</label>
-            <input type="number" id="classId" placeholder="Ej: 101">
-            <button id="btnSearch">Buscar</button>
+  <!-- Modal para editar clase -->
+  <div id="editClassModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>
+        <i data-lucide="pencil" class="icon-inline"></i>
+        <span>Editar Clase</span>
+      </h3>
+      <form id="editClassForm">
+        <label for="editNombre">Nombre de la clase:</label>
+        <input type="text" id="editNombre" name="nombre" required>
+
+        <label for="editFechaClase">Fecha de la clase:</label>
+        <input type="date" id="editFechaClase" name="fechaClase" required>
+
+        <label for="editHoraInicio">Hora de inicio:</label>
+        <input type="time" id="editHoraInicio" name="horaInicio" required>
+
+        <label for="editHoraFin">Hora de fin:</label>
+        <input type="time" id="editHoraFin" name="horaFin" required>
+
+        <label for="editCupo">Cupo:</label>
+        <input type="number" id="editCupo" name="cupo" min="1" max="20" required>
+
+        <div class="modal-buttons">
+          <button type="submit">Guardar cambios</button>
+          <button type="button" id="btnCancelClassEdit">Cancelar</button>
         </div>
-
-        <div id="classData" class="class-data hidden"></div>
-
-        <!-- 🔙 Botón para volver -->
-        <div class="back-container">
-            <a href="./classes.html" class="btn-back">⬅️ Volver atrás</a>
-        </div>
-    </main>
-
-    <!-- Modal para editar clase -->
-    <div id="editClassModal" class="modal hidden">
-        <div class="modal-content">
-            <h3>Editar Clase</h3>
-            <form id="editClassForm">
-                <label for="editNombre">Nombre de la clase:</label>
-                <input type="text" id="editNombre" name="nombre" required>
-
-                <label for="editFechaClase">Fecha de la clase:</label>
-                <input type="date" id="editFechaClase" name="fechaClase" required>
-
-                <label for="editHoraInicio">Hora de inicio:</label>
-                <input type="time" id="editHoraInicio" name="horaInicio" required>
-
-                <label for="editHoraFin">Hora de fin:</label>
-                <input type="time" id="editHoraFin" name="horaFin" required>
-
-                <label for="editCupo">Cupo:</label>
-                <input type="number" id="editCupo" name="cupo" min="1" max="20" required>
-
-                <div class="modal-buttons">
-                    <button type="submit">Guardar cambios</button>
-                    <button type="button" id="btnCancelClassEdit">Cancelar</button>
-                </div>
-            </form>
-        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- Modal para inscribir miembros -->
-    <div id="enrollMemberModal" class="modal hidden">
-        <div class="modal-content">
-            <h3>Inscribir Miembro</h3>
-            <form id="enrollMemberForm">
-                <label for="selectMember">Seleccionar Miembro:</label>
-                <div id="selectMember-wrapper">
-                    <select id="selectMember" required>
-                        <!-- Opciones cargadas dinámicamente -->
-                    </select>
-                </div>
-
-                <div class="modal-buttons">
-                    <button type="button" id="btnCancelEnroll" class="btn-cancel">Cancelar</button>
-                    <button type="button" id="btnConfirmEnroll" class="btn-confirm">Confirmar</button>
-                </div>
-            </form>
+  <!-- Modal para inscribir miembros -->
+  <div id="enrollMemberModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>
+        <i data-lucide="user-plus" class="icon-inline"></i>
+        <span>Inscribir Miembro</span>
+      </h3>
+      <form id="enrollMemberForm">
+        <label for="selectMember">Seleccionar Miembro:</label>
+        <div id="selectMember-wrapper">
+          <select id="selectMember" required></select>
         </div>
+
+        <div class="modal-buttons">
+          <button type="button" id="btnCancelEnroll" class="btn-cancel">Cancelar</button>
+          <button type="button" id="btnConfirmEnroll" class="btn-confirm">Confirmar</button>
+        </div>
+      </form>
     </div>
+  </div>
 
+  <footer class="footer">
+    <p>© 2026 CuerpoSano — Todos los derechos reservados</p>
+  </footer>
 
-    <footer class="footer">
-        <p>© 2025 CuerpoSano — Todos los derechos reservados</p>
-    </footer>
-    <!-- Toast de confirmación -->
-    <div id="toast" class="toast">Actualizado con éxito ✅</div>
+  <!-- Toast de confirmación -->
+  <div id="toast" class="toast">
+    <i data-lucide="check-circle" class="icon-inline"></i>
+    <span>Actualizado con éxito</span>
+  </div>
 
-    <script type="module" src="../js/features/classes/classConsult.js"></script>
-    <script>
-        
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="../js/features/classes/classConsult.js"></script>
+  <script>
+    lucide.createIcons();
 
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            localStorage.removeItem('userRole');
-            showCloseSession('Sesión cerrada correctamente');
-            setTimeout(() => window.location.href = 'login.html', 2000);
-        });
-    </script>
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('userRole');
+      if (typeof showCloseSession === 'function') {
+        showCloseSession('Sesión cerrada correctamente');
+      }
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 2000);
+    });
+  </script>
 </body>
 </html>

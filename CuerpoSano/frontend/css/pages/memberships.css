@@ -1,1 +1,999 @@
-/* ===== Contenedor principal ===== */main {    display: flex;    flex-direction: column;    align-items: center;    padding: 30px;    background-color: #f6f7fb;    flex: 1; /* Esto hace que el main crezca y empuje el footer */}/* ===== Sección de formulario ===== */.form-section {    background-color: #fff;    border-radius: 12px;    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);    padding: 30px 40px;    max-width: 550px;    width: 100%;    margin-bottom: 10px;}    .form-section h2 {        color: #1976d2;        text-align: center;        margin-bottom: 25px;        font-size: 1.6rem;    }/* ===== Formulario ===== */#membershipForm fieldset {    border: 1px solid #ddd;    border-radius: 8px;    margin-bottom: 20px;    padding: 20px;    background-color: #fafafa;}#membershipForm legend {    color: #1976d2;    font-weight: bold;}#membershipForm label {    display: block;    font-weight: 500;    color: #333;}#membershipForm input,#membershipForm select {    width: 100%;    padding: 10px;    margin-top: 5px;    border: 1px solid #ccc;    border-radius: 6px;    font-size: 1rem;    box-sizing: border-box;    transition: all 0.3s;}    #membershipForm input:focus,    #membershipForm select:focus {        border-color: #1976d2;        box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);        outline: none;    }/* ===== Botón de registrar ===== */#membershipForm button[type="submit"] {    display: block;    width: 100%;    background-color: #1976d2;    color: #fff;    font-weight: bold;    border: none;    border-radius: 8px;    padding: 12px;    font-size: 1rem;    cursor: pointer;    margin-top: 15px;    transition: background-color 0.3s;}    #membershipForm button[type="submit"]:hover {        background-color: #1259a7;    }/* ===== Resumen de membresía ===== */.summary-box {    background-color: #e3f2fd;    border: 1px solid #bbdefb;    border-radius: 8px;    padding: 12px;    margin-top: 10px;}    .summary-box p {        margin: 5px 0;    }/* ===== Sección de listado ===== *//* ===== Contenedor de tabla para scroll horizontal ===== */.table-wrapper {    width: 100%;    overflow-x: auto; /* permite scroll horizontal en pantallas pequeñas */    -webkit-overflow-scrolling: touch; /* suaviza el scroll en móviles */}.list-section {    background-color: #fff;    border-radius: 12px;    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);    padding: 25px 30px;    width: 100%;    max-width: 1100px;    margin-bottom: 40px;}    .list-section h2 {        color: #1976d2;        margin-bottom: 20px;        text-align: center;    }#membershipsTable {    width: 100%;    border-collapse: collapse;    background-color: white;    border-radius: 10px;    overflow: hidden;    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);    min-width: 700px; /* evita que las columnas se achiquen demasiado */}    #membershipsTable th,    #membershipsTable td {        padding: 12px 16px;        border-bottom: 1px solid #eee;        text-align: center;    }    #membershipsTable th {        background-color: #1976d2;        color: white;    }    #membershipsTable tr:hover {        background-color: #f1f1f1;    }/* Opcional: celdas adaptables en pantallas muy pequeñas */@media (max-width: 768px) {    #membershipsTable th,    #membershipsTable td {        padding: 8px 10px;        font-size: 0.85rem;    }}/* ===== Botón volver ===== */.back-container {    text-align: center;    margin-bottom: 40px;}/* ===== Tarjeta de información del miembro ===== *//* Contenedor por defecto: oculto y sin estilo de tarjeta */.membership-data.hidden {    display: none;}/* Cuando tiene contenido */.membership-data {    display: block; /* se muestra cuando quitás la clase hidden */    background-color: #ffffff;    padding: 20px 25px;    border-radius: 12px;    box-shadow: 0 4px 12px rgba(0,0,0,0.08);    margin-top: 20px;    max-width: 700px;    width: 100%;    font-size: 0.95rem;    line-height: 1.6;}    .membership-data h3 {        margin-top: 0;        color: #333333;        font-size: 1.5rem;        margin-bottom: 15px;    }    .membership-data p {        margin: 5px 0;    }    .membership-data strong {        color: #0f62fe;    }.membership-section {    background-color: #b1d8ff;    border-left: 4px solid #1976d2;    padding: 15px 20px;    border-radius: 8px;    margin-bottom: 15px;}    .membership-section h4 {        margin-top: 0;        color: #1976d2;        font-size: 1.1rem;        margin-bottom: 10px;    }/* Responsive */@media (max-width: 768px) {    .membership-data {        padding: 15px 20px;    }        .membership-data h3 {            font-size: 1.3rem;        }}/* ===== Modal edición de membresía ===== *//* ===== Sección de búsqueda ===== */.search-section {    background-color: #fff;    border-radius: 12px;    box-shadow: 0 4px 10px rgba(0,0,0,0.1);    padding: 25px 30px;    width: 100%;    max-width: 400px;    margin-bottom: 20px;}    .search-section label {        font-weight: 500;        color: #333;        display: block;        margin-bottom: 8px;    }    .search-section input {        width: 100%;        padding: 10px;        border: 1px solid #ccc;        border-radius: 6px;        font-size: 1rem;        margin-bottom: 10px;        box-sizing: border-box;        transition: all 0.3s;    }        .search-section input:focus {            border-color: #1976d2;            box-shadow: 0 0 5px rgba(25,118,210,0.3);            outline: none;        }    .search-section button {        background-color: #1976d2;        color: #fff;        border: none;        border-radius: 8px;        padding: 12px;        font-weight: bold;        cursor: pointer;        width: 100%;        transition: background-color 0.3s;    }        .search-section button:hover {            background-color: #1259a7;        }#editMembershipModal {    display: none; /* por defecto oculto */    position: fixed;    z-index: 2000;    left: 0;    top: 0;    width: 100%;    height: 100%;    overflow-y: auto;    background-color: rgba(0,0,0,0.5);    padding-top: 50px;}    #editMembershipModal:not(.hidden) {        display: flex;        justify-content: center;        align-items: center;    }    #editMembershipModal .modal-content {        background-color: #fff;        margin: auto;        padding: 25px 30px;        border-radius: 12px;        max-width: 400px;        width: 90%;        box-shadow: 0 4px 12px rgba(0,0,0,0.15);        position: relative;        animation: fadeIn 0.25s ease;    }    #editMembershipModal h3 {        color: #1976d2;        margin-bottom: 20px;        text-align: center;        font-size: 1.3rem;    }    /* Campos dentro del modal */    #editMembershipModal label {        display: block;        margin-top: 10px;        font-weight: 500;        color: #333;    }    #editMembershipModal input,    #editMembershipModal select {        width: 100%;        padding: 10px;        margin-top: 5px;        border: 1px solid #ccc;        border-radius: 6px;        font-size: 1rem;        box-sizing: border-box;        transition: all 0.3s;    }        #editMembershipModal input:focus,        #editMembershipModal select:focus {            border-color: #1976d2;            box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);            outline: none;        }    /* Botones dentro del modal */    #editMembershipModal .modal-actions {        display: flex;        justify-content: flex-end;        gap: 10px;        margin-top: 20px;    }    #editMembershipModal .btn-save {        background-color: #2ecc71;        color: white;        border: none;        padding: 10px 16px;        border-radius: 8px;        cursor: pointer;        font-weight: bold;        transition: background-color 0.3s;    }        #editMembershipModal .btn-save:hover {            background-color: #27ae60;        }    #editMembershipModal .btn-cancel {        background-color: #e74c3c;        color: white;        border: none;        padding: 10px 16px;        border-radius: 8px;        cursor: pointer;        font-weight: bold;        transition: background-color 0.3s;    }        #editMembershipModal .btn-cancel:hover {            background-color: #c0392b;        }/* Animación modal */@keyframes fadeIn {    from {        opacity: 0;        transform: scale(0.95);    }    to {        opacity: 1;        transform: scale(1);    }}/* Responsive */@media (max-width: 480px) {    #editMembershipModal .modal-content {        width: 90%;        padding: 20px;    }}/* Botón Editar junto al título de membresía */.membership-header {    display: flex;    justify-content: space-between;    align-items: center;    margin-bottom: 10px;}.btn-edit-membership {    display: inline-block;    background-color: #1976d2;    color: #fff;    font-weight: 500;    border: none;    border-radius: 8px;    padding: 6px 14px;    cursor: pointer;    transition: background-color 0.3s, transform 0.1s;    font-size: 0.9rem;}    .btn-edit-membership:hover {        background-color: #1259a7;    }    .btn-edit-membership:active {        transform: scale(0.98);    }/* ===== Toast de confirmación ===== */.toast {    position: fixed;    top: 25px;    right: 25px;    background-color: #4caf50; /* verde éxito */    color: white;    padding: 14px 22px;    border-radius: 8px;    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);    font-size: 0.95rem;    font-weight: 500;    opacity: 0;    pointer-events: none;    transform: translateY(-20px);    transition: opacity 0.4s ease, transform 0.4s ease;    z-index: 2000;}    /* Cuando se muestra */    .toast.show {        opacity: 1;        pointer-events: auto;        transform: translateY(0);    }/* Animación opcional (fade out) */@keyframes fadeOutToast {    from {        opacity: 1;        transform: translateY(0);    }    to {        opacity: 0;        transform: translateY(-20px);    }}/* Variante de error (si quisieras usarla más adelante) */.toast.error {    background-color: #e53935;}/* Variante de advertencia */.toast.warning {    background-color: #ff9800;}/* Responsive: un poco más chico en pantallas pequeñas */@media (max-width: 600px) {    .toast {        right: 10px;        left: 10px;        font-size: 0.9rem;        text-align: center;    }}.membership-section-header {    display: flex;    justify-content: space-between; /* separa título y botón */    align-items: center;    margin-bottom: 10px;}/* ===== Estilo general para todos los modales (editar, pausar, despausar) ===== */.modal {    display: none;    position: fixed;    z-index: 3000;    left: 0;    top: 0;    width: 100%;    height: 100%;    background-color: rgba(0, 0, 0, 0.45);    justify-content: center;    align-items: center;    animation: fadeInBg 0.3s ease forwards;}    .modal:not(.hidden) {        display: flex;    }.modal-content {    background: #ffffff;    padding: 30px 35px;    border-radius: 16px;    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);    text-align: center;    max-width: 420px;    width: 90%;    animation: slideUp 0.3s ease;}    .modal-content h3 {        color: #1976d2;        font-size: 1.4rem;        margin-bottom: 15px;    }    .modal-content p {        font-size: 1.05rem;        color: #444;        margin-bottom: 25px;        line-height: 1.5;    }/* ===== Contenedor de botones ===== */.modal-actions {    display: flex;    justify-content: center;    gap: 15px;    flex-wrap: wrap;}    /* ===== Botones ===== */    .modal-actions .btn-confirm,    .modal-actions .btn-save {        background-color: #2ecc71;        color: white;        border: none;        border-radius: 8px;        padding: 10px 18px;        font-weight: 600;        cursor: pointer;        transition: background-color 0.3s ease, transform 0.1s ease;    }        .modal-actions .btn-confirm:hover,        .modal-actions .btn-save:hover {            background-color: #27ae60;            transform: translateY(-2px);        }    .modal-actions .btn-cancel {        background-color: #e74c3c;        color: white;        border: none;        border-radius: 8px;        padding: 10px 18px;        font-weight: 600;        cursor: pointer;        transition: background-color 0.3s ease, transform 0.1s ease;    }        .modal-actions .btn-cancel:hover {            background-color: #c0392b;            transform: translateY(-2px);        }/* ===== Animaciones ===== */@keyframes slideUp {    from {        transform: translateY(40px);        opacity: 0;    }    to {        transform: translateY(0);        opacity: 1;    }}@keyframes fadeInBg {    from {        background-color: rgba(0, 0, 0, 0);    }    to {        background-color: rgba(0, 0, 0, 0.45);    }}/* ===== Responsive ===== */@media (max-width: 480px) {    .modal-content {        padding: 20px 25px;    }    .modal-actions {        flex-direction: column;        gap: 10px;    }        .modal-actions button {            width: 100%;        }}.btn-delete {    background-color: #e91e1e;    color: #fff;    border: none;    border-radius: 6px;    padding: 10px 16px;    font-size: 1rem;    font-weight: bold;    cursor: pointer;    transition: background-color}/* ===== Botón de impresión ===== */.btn-print {    background-color: #007bff;    color: white;    border: none;    padding: 8px 14px;    border-radius: 6px;    margin: 7px;    cursor: pointer;    font-weight: 500;    transition: background-color 0.3s ease;}    .btn-print:hover {        background-color: #0056b3;    }/* ===== Estilos específicos para impresión ===== */@media print {    /* Ocultar todo excepto el listado */    body * {        visibility: hidden;    }    .btn-print,    .back-container,    .footer,    header {        display: none !important;    }    .list-section,    .list-section * {        visibility: visible;    }    .list-section {        position: absolute;        left: 0;        top: 0;        width: 100% !important;        margin: 0;        padding: 0;        box-sizing: border-box;        overflow: visible !important;    }    /* Asegurar que el contenedor de tabla no limite el ancho */    .table-wrapper {        overflow: visible !important;        width: 100% !important;        display: block;    }    /* Ajustes de tabla para impresión */    .list-section table {        width: 100% !important;        table-layout: fixed !important; /* evita que el contenido fuerce el ancho */        border-collapse: collapse;        border-spacing: 0;        word-wrap: break-word;    }    .list-section th,    .list-section td {        border: 1px solid #bbb;        padding: 6px;        font-size: 12px;        text-align: left;        word-break: break-word;    }        /* Ocultar columna de acciones */        .list-section th:last-child,        .list-section td:last-child {            display: none !important;        }    /* Evitar recortes o divisiones de filas */    .list-section table,    .list-section tr,    .list-section td {        page-break-inside: avoid;    }    /* Mantener los colores */    .list-section {        -webkit-print-color-adjust: exact;        print-color-adjust: exact;    }    /* Control de página */    @page {        size: A4 portrait;        margin: 0;    }}#btnConfirmarPago {    background-color: #28a745;    color: white;}#btnCancelarPago {    background-color: #ccc;    color: #333;}.btn-pagar {    background-color: #007bff;    color: white;    border: none;    padding: 8px 14px;    border-radius: 6px;    margin-top: 10px;    cursor: pointer;    font-weight: 500;}    .btn-pagar:hover {        background-color: #0056b3;    }/* ===== Modal de Pago ===== */#paymentModal {    display: none;    position: fixed;    z-index: 2100;    left: 0;    top: 0;    width: 100%;    height: 100%;    overflow-y: auto;    background-color: rgba(0, 0, 0, 0.5);    padding-top: 50px;}    #paymentModal:not(.hidden) {        display: flex;        justify-content: center;        align-items: center;    }    #paymentModal .modal-content {        background-color: #fff;        padding: 25px 30px;        border-radius: 12px;        max-width: 450px;        width: 90%;        box-shadow: 0 4px 12px rgba(0,0,0,0.15);        animation: fadeIn 0.25s ease;    }    #paymentModal h3 {        color: #1976d2;        text-align: center;        margin-bottom: 20px;        font-size: 1.4rem;    }.payment-summary {    background-color: #e3f2fd;    border: 1px solid #bbdefb;    border-radius: 8px;    padding: 15px;    margin-bottom: 20px;}    .payment-summary p {        margin: 6px 0;        font-size: 0.95rem;    }.payment-methods {    display: flex;    flex-direction: column;    gap: 10px;    margin-bottom: 20px;}    .payment-methods label {        display: flex;        align-items: center;        gap: 8px;        cursor: pointer;        font-size: 1rem;        color: #333;    }    .payment-methods input[type="radio"] {        accent-color: #1976d2;        width: 18px;        height: 18px;    }/* Botones del modal */.payment-buttons {    display: flex;    justify-content: space-between;    gap: 10px;}    .payment-buttons .btn-confirm {        background-color: #2ecc71;        color: white;        border: none;        padding: 10px 18px;        border-radius: 8px;        cursor: pointer;        font-weight: bold;        transition: background-color 0.3s;    }        .payment-buttons .btn-confirm:hover {            background-color: #27ae60;        }    .payment-buttons .btn-cancel {        background-color: #e74c3c;        color: white;        border: none;        padding: 10px 18px;        border-radius: 8px;        cursor: pointer;        font-weight: bold;        transition: background-color 0.3s;    }        .payment-buttons .btn-cancel:hover {            background-color: #c0392b;        }/* === Mejoras de formulario de registro === */.form-row {    display: flex;    flex-direction: column;    margin-bottom: 12px;}/* Checkbox alineado horizontalmente */.checkbox-row {    flex-direction: row;    align-items: center;    justify-content: flex-start;    gap: 8px;}    .checkbox-row label {        margin: 0;        order: 1;    }    .checkbox-row input {        width: auto;        height: 18px;        order: 2;    }/* Botón de foto bloqueado */#btnFoto {    background-color: #ccc;    color: #666;    border: none;    border-radius: 6px;    padding: 8px 14px;    cursor: not-allowed;    font-weight: 500;    opacity: 0.7;}/* Membresía */.membership-select {    display: flex;    gap: 10px;    align-items: center;}    .membership-select input {        flex: 1;    }#btnSelectMembership {    flex-shrink: 0;    background-color: #1976d2;    color: white;    border: none;    padding: 8px 14px;    border-radius: 6px;    cursor: pointer;    font-weight: 500;    transition: background-color 0.3s ease;}    #btnSelectMembership:hover {        background-color: #1259a7;    }/* Caja de resumen con botón de pago al lado del total */.summary-line {    display: flex;    justify-content: space-between;    flex-wrap: wrap;}.summary-total {    display: flex;    justify-content: space-between;    align-items: center;    margin-top: 10px;}    .summary-total strong {        font-size: 1.1rem;        color: #333;    }/* Validación visual en inputs */#membershipForm input:invalid {    border-color: #e53935;}#membershipForm input:valid {    border-color: #2ecc71;}/* Responsive */@media (max-width: 600px) {    .membership-select {        flex-direction: column;        align-items: stretch;    }    .summary-line {        flex-direction: column;    }    .summary-total {        flex-direction: column;        align-items: stretch;    }        .summary-total .btn-pagar {            width: 100%;            margin-top: 8px;        }}/* === Ajustes para carnet dentro de SweetAlert === */.swal2-popup.no-default-swal-width {    width: auto !important;    max-width: none !important;    box-shadow: none !important;}
+/* ===== Contenedores internos junto al sidebar ===== */
+.register-membership-content,
+.consult-membership-content,
+.list-membership-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Sección de formulario ===== */
+.form-section {
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(15, 23, 42, 0.06));
+    padding: 28px 36px;
+    max-width: 560px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.form-section h2 {
+    color: var(--primary, #1976d2);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+/* ===== Formulario ===== */
+#membershipForm fieldset {
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-sm, 8px);
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: var(--bg-body, #f8fafc);
+}
+
+#membershipForm legend {
+    color: var(--primary, #1976d2);
+    font-weight: 600;
+    padding: 0 6px;
+}
+
+#membershipForm label {
+    display: block;
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+}
+
+#membershipForm input,
+#membershipForm select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--bg-surface, #ffffff);
+    color: var(--text-primary, #1e293b);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#membershipForm input:focus,
+#membershipForm select:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
+
+/* ===== Botón de registrar ===== */
+#membershipForm button[type="submit"] {
+    display: block;
+    width: 100%;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+#membershipForm button[type="submit"]:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+/* ===== Resumen de membresía ===== */
+.summary-box {
+    background-color: var(--accent-sky-light, #e0f2fe);
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-sm, 8px);
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.summary-box p {
+    margin: 5px 0;
+    color: var(--text-primary, #1e293b);
+    font-size: 0.95rem;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.summary-line p {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.summary-total strong {
+    font-size: 1.08rem;
+    color: var(--text-primary, #1e293b);
+}
+
+/* ===== Sección de listado ===== */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.list-section {
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(0, 0, 0, 0.08));
+    padding: 25px 30px;
+    width: 100%;
+    max-width: 1100px;
+    margin-bottom: 40px;
+}
+
+.list-section h2 {
+    color: var(--primary, #1976d2);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#membershipsTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-surface, #ffffff);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    min-width: 700px;
+}
+
+#membershipsTable th,
+#membershipsTable td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+#membershipsTable th {
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+}
+
+#membershipsTable tr:hover {
+    background-color: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+    #membershipsTable th,
+    #membershipsTable td {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== Botón volver ===== */
+.back-container {
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+/* ===== Tarjeta de información de membresía ===== */
+.membership-data.hidden {
+    display: none;
+}
+
+.membership-data {
+    display: block;
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    padding: 20px 25px;
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 12px rgba(0, 0, 0, 0.08));
+    margin-top: 20px;
+    max-width: 700px;
+    width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.membership-data h3 {
+    margin-top: 0;
+    color: var(--text-primary, #1e293b);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.membership-data p {
+    margin: 5px 0;
+}
+
+.membership-data strong {
+    color: var(--primary, #1976d2);
+}
+
+.membership-section {
+    background-color: var(--accent-sky-light, #e0f2fe);
+    border-left: 4px solid var(--primary, #1976d2);
+    padding: 15px 20px;
+    border-radius: var(--radius-sm, 8px);
+    margin-bottom: 15px;
+}
+
+.membership-section h4 {
+    margin-top: 0;
+    color: var(--primary, #1976d2);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .membership-data {
+        padding: 15px 20px;
+    }
+
+    .membership-data h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== Sección de búsqueda ===== */
+.search-section {
+    background-color: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-color, #dbe4f0);
+    border-radius: var(--radius-md, 12px);
+    box-shadow: var(--shadow-sm, 0 4px 10px rgba(0, 0, 0, 0.08));
+    padding: 25px 30px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.search-section label {
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.search-section input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.search-section input:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
+
+.search-section button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.25s ease;
+}
+
+.search-section button:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+/* ===== Modal edición de membresía ===== */
+#editMembershipModal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(15, 23, 42, 0.5);
+    padding-top: 50px;
+}
+
+#editMembershipModal:not(.hidden) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#editMembershipModal .modal-content {
+    background-color: var(--bg-surface, #ffffff);
+    margin: auto;
+    padding: 25px 30px;
+    border-radius: var(--radius-md, 12px);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));
+    position: relative;
+    animation: fadeIn 0.25s ease;
+}
+
+#editMembershipModal h3 {
+    color: var(--primary, #1976d2);
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+#editMembershipModal label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 500;
+    color: var(--text-primary, #1e293b);
+}
+
+#editMembershipModal input,
+#editMembershipModal select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm, 6px);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+#editMembershipModal input:focus,
+#editMembershipModal select:focus {
+    border-color: var(--primary, #1976d2);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.16);
+    outline: none;
+}
+
+#editMembershipModal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#editMembershipModal .btn-save {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
+
+#editMembershipModal .btn-save:hover {
+    background-color: #15803d;
+}
+
+#editMembershipModal .btn-cancel {
+    background-color: var(--danger, #e53935);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
+
+#editMembershipModal .btn-cancel:hover {
+    background-color: var(--danger-hover, #b71c1c);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    #editMembershipModal .modal-content {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+/* Botón Editar junto al título de membresía */
+.membership-header,
+.membership-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.btn-edit-membership {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+    font-size: 0.9rem;
+}
+
+.btn-edit-membership:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+.btn-edit-membership:active {
+    transform: scale(0.98);
+}
+
+/* ===== Toast de confirmación ===== */
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: var(--radius-sm, 8px);
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+@keyframes fadeOutToast {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.toast.error {
+    background-color: var(--danger, #e53935);
+}
+
+.toast.warning {
+    background-color: #d97706;
+}
+
+@media (max-width: 600px) {
+    .toast {
+        right: 10px;
+        left: 10px;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+/* ===== Estilo general para modales (editar, pausar, despausar) ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.45);
+    justify-content: center;
+    align-items: center;
+    animation: fadeInBg 0.3s ease forwards;
+}
+
+.modal:not(.hidden) {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-surface, #ffffff);
+    padding: 30px 35px;
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-md, 0 6px 18px rgba(0, 0, 0, 0.2));
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-content h3 {
+    color: var(--primary, #1976d2);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    font-size: 1.05rem;
+    color: var(--text-secondary, #475569);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.modal-actions .btn-confirm,
+.modal-actions .btn-save {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+.modal-actions .btn-confirm:hover,
+.modal-actions .btn-save:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+}
+
+.modal-actions .btn-cancel {
+    background-color: var(--danger, #e53935);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 8px);
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.1s ease;
+}
+
+.modal-actions .btn-cancel:hover {
+    background-color: var(--danger-hover, #b71c1c);
+    transform: translateY(-2px);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInBg {
+    from {
+        background-color: rgba(0, 0, 0, 0);
+    }
+
+    to {
+        background-color: rgba(15, 23, 42, 0.45);
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 20px 25px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--danger, #e53935);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 6px);
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-hover, #b71c1c);
+}
+
+/* ===== Botón de impresión ===== */
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm, 6px);
+    padding: 8px 14px;
+    margin: 7px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.25s ease;
+}
+
+.btn-print:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+/* ===== Estilos específicos para impresión ===== */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .btn-print,
+    .back-container,
+    .footer,
+    header,
+    .sidebar {
+        display: none !important;
+    }
+
+    .list-section,
+    .list-section * {
+        visibility: visible;
+    }
+
+    .list-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100% !important;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        overflow: visible !important;
+    }
+
+    .table-wrapper {
+        overflow: visible !important;
+        width: 100% !important;
+        display: block;
+    }
+
+    .list-section table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse;
+        border-spacing: 0;
+        word-wrap: break-word;
+    }
+
+    .list-section th,
+    .list-section td {
+        border: 1px solid #bbb;
+        padding: 6px;
+        font-size: 12px;
+        text-align: left;
+        word-break: break-word;
+    }
+
+    .list-section th:last-child,
+    .list-section td:last-child {
+        display: none !important;
+    }
+
+    .list-section table,
+    .list-section tr,
+    .list-section td {
+        page-break-inside: avoid;
+    }
+
+    .list-section {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+}
+
+#btnConfirmarPago {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+#btnCancelarPago {
+    background-color: #e2e8f0;
+    color: var(--text-primary, #1e293b);
+}
+
+.btn-pagar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm, 6px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.25s ease;
+}
+
+.btn-pagar:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+/* ===== Modal de Pago ===== */
+#paymentModal {
+    display: none;
+    position: fixed;
+    z-index: 2100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(15, 23, 42, 0.5);
+    padding-top: 50px;
+}
+
+#paymentModal:not(.hidden) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#paymentModal .modal-content {
+    background-color: var(--bg-surface, #ffffff);
+    padding: 25px 30px;
+    border-radius: var(--radius-md, 12px);
+    max-width: 450px;
+    width: 90%;
+    box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));
+    animation: fadeIn 0.25s ease;
+}
+
+#paymentModal h3 {
+    color: var(--primary, #1976d2);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.payment-summary {
+    background-color: var(--accent-sky-light, #e0f2fe);
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-sm, 8px);
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.payment-summary p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.payment-methods label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-primary, #1e293b);
+}
+
+.payment-methods input[type="radio"] {
+    accent-color: var(--primary, #1976d2);
+    width: 18px;
+    height: 18px;
+}
+
+.payment-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.payment-buttons .btn-confirm {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
+
+.payment-buttons .btn-confirm:hover {
+    background-color: #15803d;
+}
+
+.payment-buttons .btn-cancel {
+    background-color: var(--danger, #e53935);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.25s ease;
+}
+
+.payment-buttons .btn-cancel:hover {
+    background-color: var(--danger-hover, #b71c1c);
+}
+
+/* === Mejoras de formulario de registro === */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.checkbox-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.checkbox-row label {
+    margin: 0;
+    order: 1;
+}
+
+.checkbox-row input {
+    width: auto;
+    height: 18px;
+    order: 2;
+}
+
+#btnFoto {
+    background-color: #e2e8f0;
+    color: #64748b;
+    border: none;
+    border-radius: var(--radius-sm, 6px);
+    padding: 8px 14px;
+    cursor: not-allowed;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.membership-select {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.membership-select input {
+    flex: 1;
+}
+
+#btnSelectMembership {
+    flex-shrink: 0;
+    background-color: var(--primary, #1976d2);
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm, 6px);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.25s ease;
+}
+
+#btnSelectMembership:hover {
+    background-color: var(--primary-hover, #1259a7);
+}
+
+/* Validación visual en inputs */
+#membershipForm input:invalid {
+    border-color: var(--danger, #e53935);
+}
+
+#membershipForm input:valid {
+    border-color: #16a34a;
+}
+
+@media (max-width: 600px) {
+    .form-section {
+        padding: 20px 18px;
+    }
+
+    .membership-select {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary-line {
+        flex-direction: column;
+    }
+
+    .summary-total {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .summary-total .btn-pagar {
+        width: 100%;
+    }
+}
+
+
+
+/* === Ajustes para carnet dentro de SweetAlert === */
+.swal2-popup.no-default-swal-width {
+    width: auto !important;
+    max-width: none !important;
+    box-shadow: none !important;
+}
