@@ -26,7 +26,13 @@ function updateRoleBadge(userRole) {
     const userRole = localStorage.getItem("userRole");
 
     if (!userRole) {
-        window.location.replace("login.html");
+        const isInsidePages = window.location.pathname.includes("/pages/");
+
+        const loginUrl = isInsidePages
+            ? "./login.html"
+            : "./pages/login.html";
+
+        window.location.replace(loginUrl);
     } else {
         document.addEventListener("DOMContentLoaded", () => {
             document.body.style.display = "flex";
